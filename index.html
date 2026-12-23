@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>星海漫游 Asteria · 光的远岸 · 一个允许大家一起编辑的开源项目</title>
-<meta name="description" content="星海漫游 Asteria 是一个 90 秒的 WebGL 星际远航体验。这里公开 V19「光的远岸」验收记录、结构化数据与共创规则：记录保持原样，其余部分允许大家一起编辑、创造。">
+<title>星海漫游 Asteria · V19 验收记录：六章实测数据与开放编辑</title>
+<meta name="description" content="星海漫游 Asteria 是一个 90 秒的 WebGL 星际远航体验。V19「光的远岸」验收记录公开六章实测：三轮完整远航计时、动态分辨率、巡航转场、交互与画质、影片与原片、复测条件与边界。数据与结论保持原样，其余部分允许一起编辑。">
 <meta name="theme-color" content="#070d16">
-<meta property="og:title" content="星海漫游 Asteria · 光的远岸">
-<meta property="og:description" content="一份保持原样的 V19 验收记录，与一个允许大家一起编辑、创造的开源项目。">
+<meta property="og:title" content="星海漫游 Asteria · V19 验收记录">
+<meta property="og:description" content="90 秒星际远航的六章实测记录：90.03–90.05 秒校正用时、16.7 ms 帧间隔中位数、11,520 × 6,480 最大原片、5,400 帧影片。">
 <meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/social-preview.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/home.css">
@@ -29,11 +30,10 @@
       <span class="brand-text"><b>星海漫游</b><small>ASTERIA</small></span>
     </a>
     <nav class="nav" aria-label="站点导航">
-      <a href="#about">项目</a>
+      <a href="#chapters">六章</a>
       <a href="report/v19.html">验收记录</a>
+      <a href="#read">怎么读</a>
       <a href="workbench.html">共创台</a>
-      <a href="#read">阅读指南</a>
-      <a href="#co-create">共创</a>
       <a href="docs/README.md">文档</a>
     </nav>
     <a class="release-chip" href="report/v19.html"><i aria-hidden="true"></i>V19 · 光的远岸</a>
@@ -41,261 +41,182 @@
 </header>
 
 <main id="main">
-  <section class="wrap hero">
-    <div class="hero-copy">
-      <p class="eyebrow">ASTERIA / OPEN PROJECT · RELEASE 19</p>
-      <h1>让一次 90 秒的远航，<br><em>成为可以一起改的作品。</em></h1>
-      <p class="lede">星海漫游 Asteria 是一个 90 秒的 WebGL 星际远航体验。这个仓库公开它的 V19 验收记录：数据与结论一字不改，另外提供结构化数据、协作规则与静态站点，让记录之外的每一层都可以被编辑、被质疑、被继续创造。</p>
+  <!-- 首屏：直接是记录内容，不是封面 -->
+  <section class="wrap intro" id="about">
+    <div class="intro-copy">
+      <p class="eyebrow">V19 · 光的远岸 · 验收记录</p>
+      <h1>90 秒星际远航，<br>六章实测记录。</h1>
+      <p class="lede">星海漫游 Asteria 的 V19「光的远岸」验收记录：90 秒星际远航的六章实测，数据与结论保持原样，其余部分允许一起编辑。</p>
+
+      <dl class="keynums">
+        <div>
+          <dt>校正用时</dt>
+          <dd>90.03–90.05<small>秒 · 三轮完整远航</small></dd>
+        </div>
+        <div>
+          <dt>帧间隔中位数</dt>
+          <dd>16.7<small>毫秒 · 三轮一致</small></dd>
+        </div>
+        <div>
+          <dt>最大原片</dt>
+          <dd>11,520 × 6,480<small>像素 · 环影展开 64 秒</small></dd>
+        </div>
+        <div>
+          <dt>影片</dt>
+          <dd>5,400<small>帧 · 3840 × 2160</small></dd>
+        </div>
+      </dl>
+
       <div class="actions">
-        <a class="btn primary" href="report/v19.html">阅读 V19 验收记录 <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn" href="workbench.html">打开共创台 · 改一章</a>
-        <a class="btn" href="docs/00-manifesto.md">共创宣言</a>
+        <a class="btn primary" href="report/v19.html">读完整验收记录 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="workbench.html">打开共创台</a>
+        <a class="jump-link" href="#chapters">六章速览 ↓</a>
       </div>
-      <p class="hero-note">纯静态 · 离线可开 · 无 CDN · 无第三方脚本</p>
     </div>
 
-    <figure class="chart-card">
-      <svg viewBox="0 0 520 440" role="img" aria-labelledby="chartTitle chartDesc">
-        <title id="chartTitle">V19 航线示意图</title>
-        <desc id="chartDesc">从月岭出发，经地球、木星、土星，抵达光的远岸，对应记录中的五个机位与 0 到 90 秒的片内时间。</desc>
-        <g fill="none" stroke="#223a52" stroke-width="1">
-          <circle cx="260" cy="208" r="152" opacity=".55"/>
-          <circle cx="260" cy="208" r="96" opacity=".32" stroke-dasharray="2 7"/>
-          <circle cx="260" cy="208" r="34" opacity=".22"/>
-          <path d="M260 48v14M260 354v14M100 208h14M406 208h14" opacity=".5"/>
-        </g>
-        <text x="26" y="34" fill="#7f95ab" font-family="Asteria Mono, monospace" font-size="10" letter-spacing="2">ROUTE / 90 s</text>
-        <g fill="#dfe9f6">
-          <circle class="chart-star" cx="52" cy="72" r="1.3"/>
-          <circle class="chart-star" cx="102" cy="128" r="1"/>
-          <circle class="chart-star" cx="144" cy="56" r="1.5"/>
-          <circle class="chart-star" cx="208" cy="94" r="1"/>
-          <circle class="chart-star" cx="304" cy="60" r="1.2"/>
-          <circle class="chart-star" cx="360" cy="102" r="1"/>
-          <circle class="chart-star" cx="414" cy="150" r="1.4"/>
-          <circle class="chart-star" cx="462" cy="206" r="1"/>
-          <circle class="chart-star" cx="480" cy="268" r="1.2"/>
-          <circle class="chart-star" cx="432" cy="322" r="1"/>
-          <circle class="chart-star" cx="358" cy="356" r="1.3"/>
-          <circle class="chart-star" cx="286" cy="386" r="1"/>
-          <circle class="chart-star" cx="198" cy="368" r="1.2"/>
-          <circle class="chart-star" cx="120" cy="402" r="1"/>
-          <circle class="chart-star" cx="62" cy="302" r="1.3"/>
-          <circle class="chart-star" cx="34" cy="214" r="1"/>
-          <circle class="chart-star" cx="492" cy="86" r="1.1"/>
-          <circle class="chart-star" cx="158" cy="196" r="1"/>
-        </g>
-        <path d="M72 340C128 332 146 316 176 300C230 270 236 240 262 214C300 184 316 178 352 158C400 136 420 116 452 96"
-              fill="none" stroke="#33506c" stroke-width="1.4"/>
-        <path class="chart-arc" d="M72 340C128 332 146 316 176 300C230 270 236 240 262 214C300 184 316 178 352 158C400 136 420 116 452 96"
-              fill="none" stroke="#edd09f" stroke-width="1.4" opacity=".55"/>
-        <g>
-          <circle cx="72" cy="340" r="5.2" fill="#08101a" stroke="#edd09f" stroke-width="1.2"/>
-          <circle cx="72" cy="340" r="1.8" fill="#edd09f"/>
-          <text x="72" y="364" fill="#c5d2e2" font-family="Asteria Mono, monospace" font-size="10.5" text-anchor="middle" letter-spacing="1">月岭 · 4 s</text>
-        </g>
-        <g>
-          <circle cx="176" cy="300" r="5.2" fill="#08101a" stroke="#a7d5ff" stroke-width="1.2"/>
-          <circle cx="176" cy="300" r="1.8" fill="#a7d5ff"/>
-          <text x="176" y="284" fill="#c5d2e2" font-family="Asteria Mono, monospace" font-size="10.5" text-anchor="middle" letter-spacing="1">地球 · 22 s</text>
-        </g>
-        <g>
-          <circle cx="262" cy="214" r="5.2" fill="#08101a" stroke="#edd09f" stroke-width="1.2"/>
-          <circle cx="262" cy="214" r="1.8" fill="#edd09f"/>
-          <text x="276" y="212" fill="#c5d2e2" font-family="Asteria Mono, monospace" font-size="10.5" letter-spacing="1">木星 · 52 s</text>
-        </g>
-        <g>
-          <circle cx="352" cy="158" r="5.2" fill="#08101a" stroke="#a7d5ff" stroke-width="1.2"/>
-          <circle cx="352" cy="158" r="1.8" fill="#a7d5ff"/>
-          <text x="352" y="142" fill="#c5d2e2" font-family="Asteria Mono, monospace" font-size="10.5" text-anchor="middle" letter-spacing="1">土星 · 64 s</text>
-        </g>
-        <g>
-          <circle cx="452" cy="96" r="8" fill="none" stroke="#edd09f" stroke-width=".9" opacity=".5"/>
-          <circle cx="452" cy="96" r="4.4" fill="#08101a" stroke="#edd09f" stroke-width="1.2"/>
-          <circle cx="452" cy="96" r="1.8" fill="#edd09f"/>
-          <text x="452" y="76" fill="#edd09f" font-family="Asteria Mono, monospace" font-size="10.5" text-anchor="middle" letter-spacing="1">光的远岸 · 90 s</text>
-        </g>
-        <g stroke="#2b394c" stroke-width="1">
-          <path d="M40 406h440" opacity=".7"/>
-          <path d="M40 402v8M150 402v8M260 402v8M370 402v8M480 402v8" opacity=".9"/>
-        </g>
-        <g fill="#7f95ab" font-family="Asteria Mono, monospace" font-size="9.5" text-anchor="middle">
-          <text x="40" y="430">0 s</text>
-          <text x="150" y="430">22.5</text>
-          <text x="260" y="430">45</text>
-          <text x="370" y="430">67.5</text>
-          <text x="480" y="430">90</text>
-        </g>
-      </svg>
-      <figcaption>
-        <span>航线示意 · 按记录中的机位与片内时间标注</span>
-        <span>不按真实比例</span>
-      </figcaption>
-      <ul class="chart-legend" aria-label="航线机位与片内时间">
-        <li>月岭<span>4 s</span></li>
-        <li>地球<span>22 s</span></li>
-        <li>木星<span>52 s</span></li>
-        <li>土星<span>64 s</span></li>
-        <li>远岸<span>90 s</span></li>
-      </ul>
+    <figure class="report-shot">
+      <a href="report/v19.html" aria-label="打开 V19 验收记录的完整页面">
+        <img src="assets/img/report-preview.webp" width="1280" height="800" fetchpriority="high" decoding="async"
+             alt="V19 验收记录页面的实际渲染截图：深空底色、章节标题「光的远岸」、五张星球原片与关键指标。">
+      </a>
+      <figcaption><span>report/v19.html</span><span>实际渲染截图 · 1280 px 宽</span></figcaption>
     </figure>
   </section>
 
-  <section class="wrap" aria-label="关键指标">
-    <div class="stats">
-      <div class="stat">
-        <b>90.03–90.05 s</b>
-        <span>三轮完整远航的校正用时</span>
-        <small>90.0469 / 90.0448 / 90.0290</small>
-      </div>
-      <div class="stat">
-        <b>16.7 ms</b>
-        <span>帧间隔中位数，三轮一致</span>
-        <small>P95 17.6–18.0 ms</small>
-      </div>
-      <div class="stat">
-        <b>11,520 × 6,480</b>
-        <span>本次最大原片尺寸</span>
-        <small>环影展开 · 64 s</small>
-      </div>
-      <div class="stat">
-        <b>5,400 帧</b>
-        <span>逐帧生成的影片</span>
-        <small>3840 × 2160 · 90 s</small>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section" id="about">
-    <div class="section-head reveal">
+  <!-- 六章内容，紧跟首屏 -->
+  <section class="wrap section" id="chapters">
+    <div class="section-head">
       <div>
-        <p class="eyebrow">01 / THE RECORD</p>
-        <h2>一份验收记录，<br>也是一件可以共同维护的作品。</h2>
+        <p class="eyebrow">01 / THE RECORD · 六章</p>
+        <h2>六章内容，逐章可读、可改。</h2>
       </div>
-      <p>V19「光的远岸」记录了实时远航、动态分辨率、巡航转场、交互与画质、影片与原片，以及复测条件与边界，共六章。原文是中文单文件 HTML，可独立阅读；本仓库为它补上结构化数据、协作规则与离线站点，而不是替它下新的结论。</p>
+      <p>每章对应报告里的一个锚点。读原文看结论与条件；「改进这一章」直接进入共创台，补充口径说明或登记勘误提案。</p>
     </div>
 
-    <ol class="chapters reveal">
-      <li class="chapter">
-        <div class="chapter-body">
-          <a class="chapter-main" href="report/v19.html#performance">
-            <span class="no">01 / PERFORMANCE</span>
-            <h3>实时远航</h3>
-            <p>三轮完整远航的校正用时、帧间隔中位数、P95 与峰值，以及计时方法与剔除规则。</p>
-            <span class="go">读原文 →</span>
-          </a>
-          <a class="chapter-edit" href="workbench.html#performance">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+    <ol class="chapter-list">
+      <li class="chapter-item">
+        <span class="cno">01</span>
+        <div class="cbody">
+          <h3><a href="report/v19.html#performance">实时远航</a></h3>
+          <p>三轮完整远航的校正用时、帧间隔中位数与 P95，以及计时方法、取样点与剔除规则。</p>
+        </div>
+        <div class="clinks">
+          <a href="report/v19.html#performance">读原文 →</a>
+          <a class="edit" href="workbench.html#performance">改进这一章</a>
         </div>
       </li>
-      <li class="chapter">
-        <div class="chapter-body">
-          <a class="chapter-main" href="report/v19.html#resolution">
-            <span class="no">02 / RESOLUTION</span>
-            <h3>动态分辨率</h3>
-            <p>三轮中 1920 × 1080、2400 × 1350 与 2560 × 1440 的停留时长、升降档时刻与手动档位。</p>
-            <span class="go">读原文 →</span>
-          </a>
-          <a class="chapter-edit" href="workbench.html#resolution">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+      <li class="chapter-item">
+        <span class="cno">02</span>
+        <div class="cbody">
+          <h3><a href="report/v19.html#resolution">动态分辨率</a></h3>
+          <p>三轮中 1920 × 1080、2400 × 1350 与 2560 × 1440 的停留时长、升降档时刻，以及手动档位。</p>
+        </div>
+        <div class="clinks">
+          <a href="report/v19.html#resolution">读原文 →</a>
+          <a class="edit" href="workbench.html#resolution">改进这一章</a>
         </div>
       </li>
-      <li class="chapter">
-        <div class="chapter-body">
-          <a class="chapter-main" href="report/v19.html#passages">
-            <span class="no">03 / PASSAGES</span>
-            <h3>巡航转场修正</h3>
-            <p>补齐局部云场与着色器预载前后，更新间隔峰值的对比，以及五站与十星巡航用时。</p>
-            <span class="go">读原文 →</span>
-          </a>
-          <a class="chapter-edit" href="workbench.html#passages">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+      <li class="chapter-item">
+        <span class="cno">03</span>
+        <div class="cbody">
+          <h3><a href="report/v19.html#passages">巡航转场修正</a></h3>
+          <p>补齐局部云场与着色器预载前后，换章间隔峰值的对比，以及五站与十星巡航用时。</p>
+        </div>
+        <div class="clinks">
+          <a href="report/v19.html#passages">读原文 →</a>
+          <a class="edit" href="workbench.html#passages">改进这一章</a>
         </div>
       </li>
-      <li class="chapter">
-        <div class="chapter-body">
-          <a class="chapter-main" href="report/v19.html#tests">
-            <span class="no">04 / TESTS</span>
-            <h3>交互与画质复核</h3>
-            <p>十组覆盖范围：迁移、跨越银河、镜头轨迹、换章倒拖、运动细节、纹理、界面与兼容路径等。</p>
-            <span class="go">读原文 →</span>
-          </a>
-          <a class="chapter-edit" href="workbench.html#tests">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+      <li class="chapter-item">
+        <span class="cno">04</span>
+        <div class="cbody">
+          <h3><a href="report/v19.html#tests">交互与画质复核</a></h3>
+          <p>十组覆盖范围：迁移、跨越银河、镜头轨迹、换章倒拖、运动细节、纹理、界面与兼容路径等。</p>
+        </div>
+        <div class="clinks">
+          <a href="report/v19.html#tests">读原文 →</a>
+          <a class="edit" href="workbench.html#tests">改进这一章</a>
         </div>
       </li>
-      <li class="chapter">
-        <div class="chapter-body">
-          <a class="chapter-main" href="report/v19.html#movie">
-            <span class="no">05 / FILM</span>
-            <h3>影片与原片</h3>
-            <p>5,400 帧 MP4 的容器、音轨与逐帧检查，以及 8 张 5760 至 11520 像素宽的原片清单。</p>
-            <span class="go">读原文 →</span>
-          </a>
-          <a class="chapter-edit" href="workbench.html#movie">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+      <li class="chapter-item">
+        <span class="cno">05</span>
+        <div class="cbody">
+          <h3><a href="report/v19.html#movie">影片与原片</a></h3>
+          <p>5,400 帧 MP4 的容器、音轨与逐帧检查，以及 8 张 5760 至 11520 像素宽的原片清单。</p>
+        </div>
+        <div class="clinks">
+          <a href="report/v19.html#movie">读原文 →</a>
+          <a class="edit" href="workbench.html#movie">改进这一章</a>
         </div>
       </li>
-      <li class="chapter">
-        <div class="chapter-body">
-          <a class="chapter-main" href="report/v19.html#limits">
-            <span class="no">06 / LIMITS</span>
-            <h3>复测条件与边界</h3>
-            <p>中断样本、单机测试范围、无 WebGL 时的替代模式，以及哪些画面属于艺术设计。</p>
-            <span class="go">读原文 →</span>
-          </a>
-          <a class="chapter-edit" href="workbench.html#limits">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+      <li class="chapter-item">
+        <span class="cno">06</span>
+        <div class="cbody">
+          <h3><a href="report/v19.html#limits">复测条件与边界</a></h3>
+          <p>中断样本、单机测试范围、无 WebGL 时的替代模式，以及哪些画面属于艺术设计。</p>
+        </div>
+        <div class="clinks">
+          <a href="report/v19.html#limits">读原文 →</a>
+          <a class="edit" href="workbench.html#limits">改进这一章</a>
         </div>
       </li>
     </ol>
+
+    <p class="chapter-note">报告里的实时远航页、对照画廊、影片与源码包属于外部发行文件，未收录在本仓库；相关链接保留原地址并标注为「外部发行文件」。</p>
   </section>
 
+  <!-- 怎么读 -->
   <section class="wrap section" id="read">
-    <div class="section-head reveal">
+    <div class="section-head">
       <div>
-        <p class="eyebrow">02 / HOW TO READ</p>
-        <h2>怎么读这份验收记录</h2>
+        <p class="eyebrow">02 / 阅读路径</p>
+        <h2>先看结论，再看条件。</h2>
       </div>
-      <p>记录按章节列出条件与结果，不给总体评分。阅读时先确认条件，再区分指标口径，最后把数值放回原文语境。</p>
+      <p>记录里的每个数字都有对应条件：测试机、浏览器、取样窗口与剔除规则。引用前先确认这三件事。</p>
     </div>
 
-    <div class="guide reveal">
+    <div class="guide">
       <article>
         <span class="step-no">STEP 01</span>
-        <h3>先确认测试条件</h3>
-        <p>全部正式成绩来自同一台电脑：Windows、Chrome 159.0.8154.110、AMD Radeon 760M、Direct3D 11 与 WebGL 2。手机横竖屏与触控为桌面 Chrome 设备仿真，尚未覆盖实体手机、Safari、Firefox 或不同显卡。</p>
-        <a class="more" href="report/v19.html#limits">看第六章的边界 →</a>
+        <h3><a href="docs/02-v19-summary.md">读验收摘要</a></h3>
+        <p>只依据原文事实整理：六章各自测了什么、结论是什么、哪些样本被单列。适合先建立整体印象。</p>
+        <a class="more" href="docs/02-v19-summary.md">打开摘要 →</a>
       </article>
       <article>
         <span class="step-no">STEP 02</span>
-        <h3>分清指标口径</h3>
-        <p>全片用时、帧间隔中位数、P95、换章峰值与全程峰值不是同一件事。原文写明了计时的起止、剔除起始一秒与资源准备回调的规则，读数前先读方法。</p>
-        <a class="more" href="report/v19.html#performance">看计时方法 →</a>
+        <h3><a href="docs/03-data-dictionary.md">查数据字典</a></h3>
+        <p>字段含义、单位、精度与命名规范。结构化数据在 <code>data/v19.json</code>，数值与原文逐项对应。</p>
+        <a class="more" href="docs/03-data-dictionary.md">打开字典 →</a>
       </article>
       <article>
         <span class="step-no">STEP 03</span>
-        <h3>用数据交叉核对</h3>
-        <p><a href="data/v19.json">data/v19.json</a> 把章节、指标表与测试条件转成了结构化字段，数值逐项对应原文。你可以用仓库内的校验脚本确认两者没有走样。</p>
-        <a class="more" href="docs/03-data-dictionary.md">读数据字典 →</a>
+        <h3>读原文与条件</h3>
+        <p>完整记录是单文件 HTML，可离线打开。第六章列出中断样本、单机范围与兼容路径，是引用时的边界。</p>
+        <a class="more" href="report/v19.html#limits">看第六章 →</a>
       </article>
       <article>
         <span class="step-no">STEP 04</span>
-        <h3>认清仓库边界</h3>
-        <p>实时远航页、对照画廊、影片与 8 张原片属于外部发行文件，没有收录在本仓库。报告里的相关链接保留原地址，并标注为「外部发行文件」，避免把缺失当成已有。</p>
-        <a class="more" href="docs/01-structure.md">看仓库结构 →</a>
+        <h3>校验后再引用</h3>
+        <p><code>node scripts/validate.mjs</code> 会逐项比对数据与原文、检查链接与资源，离线可跑，不依赖第三方包。</p>
+        <a class="more" href="CONTRIBUTING.md">看贡献指南 →</a>
       </article>
     </div>
   </section>
 
+  <!-- 共创 -->
   <section class="wrap section" id="co-create">
-    <div class="section-head reveal">
+    <div class="section-head">
       <div>
-        <p class="eyebrow">03 / CO-CREATION</p>
-        <h2>谁能改什么</h2>
+        <p class="eyebrow">03 / 一起编辑</p>
+        <h2>记录不动，其余可改。</h2>
       </div>
-      <p>记录不可改，其余都可改。分层是为了让数据可信，而不是为了挡住贡献。</p>
+      <p>分层不是为了设卡，而是让「哪些数字可信」始终有答案：记录层只读，社区层与文档层可改，发行层不随仓库发布。</p>
     </div>
 
     <div class="split">
-      <div class="reveal">
-        <h3>把「一起编辑」写成规则</h3>
-        <p class="note">这个项目的核心约定只有一句：<strong>验收记录是事实层，必须保持原样</strong>；站点、文档、数据转录与脚本是表达层，欢迎持续修改。任何对数值、结论或措辞的改动，都按记录修订流程处理，需要先核对原始发行。</p>
-        <p class="note" style="margin-top:12px">提案用 Issue 模板，评审看改动属于哪一层；合并后，贡献会写进发布说明，提交历史就是署名。</p>
+      <div>
+        <h3>谁能改什么</h3>
+        <p class="note">改动落在哪一层，决定了它需要多少复核。<strong>记录层永远是原文</strong>，勘误只登记提案，由维护者在记录修订中处理。</p>
         <div class="aside-links">
           <a href="workbench.html">打开共创台 →</a>
           <a href="docs/00-manifesto.md">共创宣言 →</a>
@@ -303,83 +224,73 @@
           <a href="CODE_OF_CONDUCT.md">行为准则 →</a>
         </div>
       </div>
-
-      <ul class="layers reveal">
+      <ul class="layers">
         <li class="layer">
           <span class="tag">记录层</span>
           <b>report/v19.html</b>
-          <p>数据与结论保持原样。只接受标注、排版与可访问性修订；涉及原文的改动需两名记录维护者复核，并通过数据校验。</p>
-        </li>
-        <li class="layer">
-          <span class="tag">数据层</span>
-          <b>data/v19.json</b>
-          <p>只做与原文一致的转录和结构改进。任何数值变化都视为记录修订，必须附上原文位置与说明。</p>
+          <p>原文与结论。任何人不得改数值、删章节或重写判断；只允许追加指向共创台的入口与外部文件标注。</p>
         </li>
         <li class="layer">
           <span class="tag">社区层</span>
           <b>data/community.json</b>
-          <p>章节补充说明、勘误提案与术语。用共创台编辑，实时校验后生成补丁；勘误只登记提案，不改记录层。</p>
+          <p>章节补充说明、勘误提案与术语。用共创台编辑，实时校验后生成补丁；勘误带原值、建议值与原文位置。</p>
         </li>
         <li class="layer">
           <span class="tag">站点层</span>
-          <b>index.html · assets/ · docs/ · scripts/</b>
-          <p>直接提案即可，一名维护者评审后合并。样式、文案、无障碍与校验脚本都在这一层。</p>
+          <b>index.html · docs/ · assets/</b>
+          <p>首页、文档、样式与脚本。允许重写与重组，但必须保持零 CDN、离线可开，并跑通三套校验。</p>
         </li>
         <li class="layer">
           <span class="tag">发行层</span>
-          <b>实时远航页 · 画廊 · 影片 · 原片</b>
-          <p>不进入本仓库。相关想法请描述需求、验收口径与素材来源，由发行维护者在发行包中实现。</p>
+          <b>影片 · 原片 · 源码包</b>
+          <p>不进仓库。记录里保留原链接并标注为外部发行文件；需要核对时以原始发行包为准。</p>
         </li>
       </ul>
     </div>
 
-    <ol class="flow reveal">
-      <li><b data-step="STEP 01">提案</b>用 Issue 模板说明改什么、为什么、影响哪些数值或章节。</li>
-      <li><b data-step="STEP 02">定范围</b>维护者确认改动属于哪一层；记录层先回原文核对。</li>
-      <li><b data-step="STEP 03">提交与校验</b>在共创台改完，下载补丁与 PR 描述；PR 附上 <code>node scripts/validate.mjs</code> 的输出。</li>
-      <li><b data-step="STEP 04">评审与署名</b>一人评审起步；合并后写入发布说明，提交历史即署名。</li>
+    <ol class="flow">
+      <li><b data-step="STEP 01">选一处</b>在共创台里选一章或一个文档小节，记录层数值只读。</li>
+      <li><b data-step="STEP 02">写清楚</b>补充说明写口径；勘误写原值、建议值、依据与原文位置。</li>
+      <li><b data-step="STEP 03">实时校验</b>浏览器与 <code>scripts/</code> 共用同一份规则，错误会阻塞导出。</li>
+      <li><b data-step="STEP 04">交补丁</b>下载 <code>.patch</code> 与 PR 描述，<code>git apply</code> 后提 PR；一人评审起步。</li>
     </ol>
 
-    <figure class="shot reveal">
+    <figure class="shot">
       <img src="assets/img/preview-workbench.webp" width="1200" height="833" loading="lazy" decoding="async"
            alt="共创台界面：左侧是验收记录六章与文档列表，中间是某一章的记录层数值与社区层编辑区，右侧是实时校验结果和可下载的补丁。">
       <figcaption>共创台 · 选一章、改一处、实时校验，最后下载补丁与 PR 描述。截图来自本仓库的离线页面。</figcaption>
     </figure>
   </section>
 
+  <!-- 仓库结构 -->
   <section class="wrap section" id="structure">
-    <div class="section-head reveal">
+    <div class="section-head">
       <div>
-        <p class="eyebrow">04 / STRUCTURE</p>
-        <h2>仓库里有什么</h2>
+        <p class="eyebrow">04 / 仓库结构</p>
+        <h2>记录、数据、站点，各自独立。</h2>
       </div>
-      <p>一个可离线打开的静态站点，一份保持原样的记录，一套可被脚本校验的数据，以及让协作可持续的规则。</p>
+      <p>删掉站点也能读原文；删掉数据也不影响报告。分层让每一部分都能被单独替换与校验。</p>
     </div>
 
     <div class="structure">
-      <pre class="tree reveal"><b>asteria/</b>
-├── <b>index.html</b>         <i>项目首页 · 离线可开</i>
+      <pre class="tree"><b>asteria/</b>
+├── <b>index.html</b>         <i>这份页面：内容首页</i>
 ├── <b>workbench.html</b>     <i>共创台 · 编辑与校验</i>
 ├── <b>report/v19.html</b>    <i>V19 记录原文</i>
 ├── <b>data/</b>               <i>记录 · 社区层 · Schema</i>
-├── <b>docs/</b>               <i>六份文档</i>
-├── <b>scripts/</b>            <i>校验与本地服务</i>
-├── <b>assets/</b>             <i>样式 · 字体 · 图标</i>
-├── <b>.github/</b>            <i>模板与 Pages 工作流</i>
-└── README · CONTRIBUTING · LICENSE</pre>
-      <div class="reveal">
+├── <b>docs/</b>               <i>宣言 · 结构 · 摘要 · 字典</i>
+├── <b>scripts/</b>            <i>零依赖校验 · 数据包 · 服务</i>
+└── <b>assets/</b>             <i>本地样式、字体、图标、截图</i></pre>
+      <div>
         <div class="tree-links">
+          <a href="report/v19.html">验收记录</a>
           <a href="workbench.html">共创台</a>
-          <a href="docs/00-manifesto.md">共创宣言</a>
+          <a href="data/v19.json">data/v19.json</a>
+          <a href="data/community.json">data/community.json</a>
+          <a href="docs/README.md">文档索引</a>
           <a href="docs/01-structure.md">结构与技术说明</a>
-          <a href="docs/02-v19-summary.md">V19 摘要</a>
-          <a href="docs/03-data-dictionary.md">数据字典</a>
-          <a href="docs/04-roadmap.md">路线图</a>
-          <a href="docs/05-publishing.md">发布与托管</a>
-          <a href="data/v19.json">v19.json</a>
-          <a href="README.md">README</a>
         </div>
-        <p class="note">站点不使用 CDN、不加载网络字体、不运行第三方脚本，也不做任何追踪。断网后直接打开 index.html 即可浏览；用本地静态服务打开时，报告内的锚点与文档链接会更稳定。</p>
+        <p class="note">纯静态、离线可开、无 CDN、无第三方脚本。校验脚本只依赖 Node.js 标准库，浏览器里跑的是同一份规则。</p>
       </div>
     </div>
   </section>
@@ -388,35 +299,42 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div>
-        <div class="foot-brand">
-          <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M16 6.4l2.3 6.9 6.9 2.3-6.9 2.3L16 24.8l-2.3-6.9L6.8 15.6l6.9-2.3z" fill="#edd09f"/>
-          </svg>
-          星海漫游 <span style="font:10px var(--mono);letter-spacing:.2em;color:var(--tint)">ASTERIA</span>
-        </div>
-        <p class="statement">记录保持原样，其余允许大家一起编辑、创造。</p>
+      <div class="foot-brand">
+        <p class="eyebrow">ASTERIA / OPEN PROJECT</p>
+        <p class="statement">一份保持原样的验收记录，与一个允许大家一起编辑的开源项目。</p>
+        <p class="foot-license">代码 MIT · 内容 CC BY 4.0 · 字体 SIL OFL 1.1</p>
       </div>
       <div>
-        <h3>文档</h3>
+        <h3>读</h3>
         <ul>
-          <li><a href="workbench.html">共创台</a></li>
-          <li><a href="docs/00-manifesto.md">共创宣言与协作模型</a></li>
-          <li><a href="docs/01-structure.md">项目结构与技术说明</a></li>
-          <li><a href="docs/02-v19-summary.md">V19 验收摘要</a></li>
-          <li><a href="docs/03-data-dictionary.md">数据字典与内容规范</a></li>
-          <li><a href="docs/04-roadmap.md">路线图</a></li>
-          <li><a href="docs/05-publishing.md">GitHub Pages 发布</a></li>
+          <li><a href="report/v19.html">V19 验收记录</a></li>
+          <li><a href="docs/02-v19-summary.md">验收摘要</a></li>
+          <li><a href="docs/03-data-dictionary.md">数据字典</a></li>
+          <li><a href="docs/05-publishing.md">发布与托管</a></li>
         </ul>
       </div>
       <div>
-        <h3>许可与署名</h3>
-        <p class="foot-license">代码以 MIT 许可发布，记录、数据与文档以 CC BY 4.0 许可发布。底图改编自 <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>（CC BY 4.0）；月面资料来自 NASA / GSFC / Arizona State University、LROC 与 LOLA；星历来自 NASA / JPL DE440s。</p>
+        <h3>改</h3>
+        <ul>
+          <li><a href="workbench.html">共创台</a></li>
+          <li><a href="docs/00-manifesto.md">共创宣言与协作模型</a></li>
+          <li><a href="CONTRIBUTING.md">贡献指南</a></li>
+          <li><a href="docs/04-roadmap.md">路线图</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于</h3>
+        <ul>
+          <li><a href="docs/01-structure.md">结构与技术说明</a></li>
+          <li><a href="SECURITY.md">安全说明</a></li>
+          <li><a href="CODE_OF_CONDUCT.md">行为准则</a></li>
+          <li><a href="LICENSE">MIT 许可</a></li>
+        </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>纯静态 · 离线可开</span>
-      <span>无 CDN · 无第三方脚本 · 无追踪</span>
+      <span>纯静态 · 离线可开 · 无 CDN · 无追踪</span>
+      <span><a href="docs/README.md">文档索引</a> · <a href="CONTRIBUTING.md">贡献指南</a></span>
       <span>© 2026 Asteria contributors</span>
     </div>
   </div>
