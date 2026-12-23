@@ -392,6 +392,7 @@
 
     var linkRe = /\[[^\]]*\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/g;
     var files = toSet((ctx && ctx.files) || []);
+    var extraHosts = (ctx && ctx.allowedHosts) || [];
     var match;
     while ((match = linkRe.exec(visible))) {
       var href = match[1];
@@ -403,7 +404,7 @@
         } catch (error) {
           host = "";
         }
-        if (!isAllowedHost(host)) {
+        if (!isAllowedHost(host, extraHosts)) {
           issues.push(
             makeIssue("error", "doc-external", at, "文档层不接受该外链（" + (host || href) + "），站点要求零联网依赖")
           );
@@ -423,9 +424,10 @@
     checkNumbers(visible, at, issues, ctx);
   }
 
-  /** 允许的外链：原始署名，以及本地预览用的 localhost。 */
-  function isAllowedHost(host) {
+  /** 允许的外链：原始署名、项目自己的 Pages 站点（由调用方传入），以及本地预览用的 localhost。 */
+  function isAllowedHost(host, extra) {
     if (ALLOWED_EXTERNAL_HOSTS.indexOf(host) >= 0) return true;
+    if ((extra || []).indexOf(host) >= 0) return true;
     var name = String(host || "").split(":")[0];
     return name === "localhost" || name === "127.0.0.1";
   }

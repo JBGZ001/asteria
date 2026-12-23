@@ -115,7 +115,8 @@
       }),
       v19: B.v19,
       reportNumbers: B.reportNumbers,
-      files: B.files
+      files: B.files,
+      allowedHosts: CONFIG.repo ? [String(CONFIG.repo.owner).toLowerCase() + ".github.io"] : []
     };
   }
 

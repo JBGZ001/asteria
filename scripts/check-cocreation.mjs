@@ -43,6 +43,7 @@ const ctx = {
   v19,
   reportNumbers: bundle.reportNumbers,
   files: bundle.files,
+  allowedHosts: [String(CONFIG.repo.owner).toLowerCase() + ".github.io"],
 };
 
 /* ---------- 1. 离线数据包 ---------- */

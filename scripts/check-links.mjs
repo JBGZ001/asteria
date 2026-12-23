@@ -25,6 +25,8 @@ const ALLOWED_EXTERNAL_HOSTS = new Set([
   "www.solarsystemscope.com",
   "creativecommons.org",
   "www.contributor-covenant.org",
+  // 项目自己的 Pages 站点：文档与 README 里的在线阅读入口
+  "jbgz001.github.io",
 ]);
 const KNOWN_EXTERNAL = /^Asteria-V19-/;
 
