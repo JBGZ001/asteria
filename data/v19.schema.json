@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/asteria/v19.schema.json",
+  "title": "星海漫游 V19 验收数据结构",
+  "description": "report/v19.html 的结构化转录。字段值必须与原文一致；本 schema 只描述形状，不替代 scripts/validate.mjs 的原文比对。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "project", "report", "environment", "headline", "chapters", "externalFiles", "attribution"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "slug", "tagline", "release", "codename", "language"],
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "tagline": { "type": "string" },
+        "release": { "type": "string" },
+        "codename": { "type": "string" },
+        "language": { "type": "string" }
+      }
+    },
+    "report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "heading", "path", "format", "independent", "summary", "dataPolicy"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "heading": { "type": "string" },
+        "path": { "type": "string" },
+        "format": { "type": "string", "enum": ["single-file-html"] },
+        "independent": { "type": "boolean" },
+        "summary": { "type": "string" },
+        "dataPolicy": { "type": "string" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "browser", "gpu", "graphicsApi", "webgl", "window", "quality", "network", "display"],
+      "properties": {
+        "platform": { "type": "string" },
+        "browser": { "type": "string" },
+        "gpu": { "type": "string" },
+        "graphicsApi": { "type": "string" },
+        "webgl": { "type": "string" },
+        "window": { "type": "string" },
+        "quality": { "type": "string" },
+        "network": { "type": "string" },
+        "display": { "type": "string" }
+      }
+    },
+    "headline": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "display", "unit", "values"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "display": { "type": "string" },
+          "unit": { "type": "string" },
+          "values": { "type": "array", "items": { "type": "number" } }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/chapter" }
+    },
+    "externalFiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind", "label", "includedInRepository", "note"],
+        "properties": {
+          "path": { "type": "string" },
+          "kind": { "type": "string", "enum": ["page", "video", "image"] },
+          "label": { "type": "string" },
+          "includedInRepository": { "type": "boolean" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "attribution": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "column": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "label", "type"],
+      "properties": {
+        "key": { "type": "string" },
+        "label": { "type": "string" },
+        "type": { "type": "string", "enum": ["integer", "number", "string"] },
+        "unit": { "type": "string" }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "source", "columns", "rows"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "source": { "type": "string" },
+        "columns": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/column" } },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": { "type": ["number", "string"] }
+          }
+        }
+      }
+    },
+    "chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "number", "title", "anchor", "intro"],
+      "properties": {
+        "id": { "type": "string" },
+        "number": { "type": "string", "pattern": "^[0-9]{2}$" },
+        "title": { "type": "string" },
+        "anchor": { "type": "string", "pattern": "^#[a-z-]+$" },
+        "intro": { "type": "string" },
+        "metrics": { "type": "array", "items": { "$ref": "#/$defs/metric" } },
+        "methodology": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["label", "text"],
+            "properties": { "label": { "type": "string" }, "text": { "type": "string" } }
+          }
+        },
+        "resolutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "width", "height", "color"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "width": { "type": "integer" },
+              "height": { "type": "integer" },
+              "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$" }
+            }
+          }
+        },
+        "timeline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "totalSeconds", "rounds"],
+          "properties": {
+            "unit": { "type": "string", "enum": ["s"] },
+            "totalSeconds": { "type": "number" },
+            "rounds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["round", "segments"],
+                "properties": {
+                  "round": { "type": "integer" },
+                  "segments": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["start", "end", "resolution"],
+                      "properties": {
+                        "start": { "type": "number" },
+                        "end": { "type": "number" },
+                        "resolution": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "retest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seconds", "medianMs", "p95Ms"],
+          "properties": {
+            "seconds": { "type": "number" },
+            "medianMs": { "type": "number" },
+            "p95Ms": { "type": "number" }
+          }
+        },
+        "manualPresets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "state", "width", "height"],
+            "properties": {
+              "name": { "type": "string" },
+              "state": { "type": "string" },
+              "width": { "type": "integer" },
+              "height": { "type": "integer" }
+            }
+          }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "beforeAfter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["beforePeakGapMs", "after"],
+          "properties": {
+            "beforePeakGapMs": { "type": "array", "items": { "type": "number" } },
+            "after": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["route", "seconds", "peakGapMs"],
+                "properties": {
+                  "route": { "type": "string" },
+                  "seconds": { "type": "number" },
+                  "peakGapMs": { "type": "number" }
+                }
+              }
+            }
+          }
+        },
+        "jupiterMaxGapMs": { "type": "number" },
+        "tenStarSeconds": { "type": "number" },
+        "checkedBehaviors": { "type": "array", "items": { "type": "string" } },
+        "passedChecks": { "type": "array", "items": { "type": "string" } },
+        "evidencePath": { "type": "string" },
+        "evidenceFormat": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "summary": { "type": "string" },
+              "evidence": { "type": "array", "items": { "type": "string" } },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "film": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["container", "frames", "width", "height", "durationSeconds", "codec", "keyframes", "audio"],
+          "properties": {
+            "container": { "type": "string" },
+            "frames": { "type": "integer" },
+            "width": { "type": "integer" },
+            "height": { "type": "integer" },
+            "durationSeconds": { "type": "number" },
+            "codec": { "type": "string" },
+            "keyframes": { "type": "integer" },
+            "audio": { "type": "string" },
+            "decodedVideoFrames": { "type": "integer" },
+            "decodedAudioPackets": { "type": "integer" },
+            "seekPoints": { "type": "integer" },
+            "droppedFramesParallel": { "type": "integer" },
+            "droppedFramesSolo": { "type": "integer" },
+            "duplicateFrameCheckSize": { "type": "string" },
+            "duplicateFramesFound": { "type": "integer" }
+          }
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "caption", "timeSeconds", "width", "height", "file"],
+            "properties": {
+              "id": { "type": "string" },
+              "caption": { "type": "string" },
+              "timeSeconds": { "type": "number" },
+              "width": { "type": "integer" },
+              "height": { "type": "integer" },
+              "file": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

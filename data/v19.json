@@ -1,0 +1,425 @@
+{
+  "$schema": "./v19.schema.json",
+  "schemaVersion": "1.0.0",
+  "project": {
+    "name": "星海漫游 Asteria",
+    "slug": "asteria",
+    "tagline": "一次 90 秒的 WebGL 星际远航",
+    "release": "V19",
+    "codename": "光的远岸",
+    "language": "zh-CN"
+  },
+  "report": {
+    "id": "v19",
+    "title": "星海漫游 V19 · 光的远岸验收记录",
+    "heading": "光的远岸",
+    "path": "report/v19.html",
+    "format": "single-file-html",
+    "independent": true,
+    "summary": "90 秒实时渲染与交互验收记录，共六章。",
+    "dataPolicy": "原文的数据与结论按原始发行保留；本文件只做逐项转录，不新增结论。"
+  },
+  "environment": {
+    "platform": "Windows",
+    "browser": "Chrome 159.0.8154.110",
+    "gpu": "AMD Radeon 760M",
+    "graphicsApi": "Direct3D 11",
+    "webgl": "WebGL 2",
+    "window": "1920 × 1080",
+    "quality": "自动画质",
+    "network": "断网",
+    "display": "系统允许动态效果"
+  },
+  "headline": [
+    {
+      "id": "voyage-duration",
+      "label": "三轮远航的校正用时",
+      "display": "90.03–90.05 s",
+      "unit": "s",
+      "values": [90.0469, 90.0448, 90.0290]
+    },
+    {
+      "id": "frame-interval",
+      "label": "三轮帧间隔中位数",
+      "display": "16.7 ms",
+      "unit": "ms",
+      "values": [16.7, 16.7, 16.7]
+    },
+    {
+      "id": "max-still-size",
+      "label": "本次最大原片尺寸",
+      "display": "11,520 × 6,480",
+      "unit": "px",
+      "values": [11520, 6480]
+    },
+    {
+      "id": "film-frames",
+      "label": "影片总帧数",
+      "display": "5,400 帧",
+      "unit": "frame",
+      "values": [5400]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "performance",
+      "number": "01",
+      "title": "实时远航",
+      "anchor": "#performance",
+      "intro": "三次完整远航的校正用时为 90.03–90.05 秒，帧间隔中位数均为 16.7 ms。在这台设备上，自动档会在 1080p 至 1440p 之间调整。完整影片以 4K、60 帧/秒另行导出。",
+      "metrics": [
+        {
+          "id": "voyage-runs",
+          "title": "三轮完整远航",
+          "source": "report/v19.html#performance",
+          "columns": [
+            { "key": "round", "label": "轮次", "type": "integer" },
+            { "key": "durationSeconds", "label": "全片 / 秒", "type": "number", "unit": "s" },
+            { "key": "medianMs", "label": "中位 / ms", "type": "number", "unit": "ms" },
+            { "key": "p95Ms", "label": "P95 / ms", "type": "number", "unit": "ms" },
+            { "key": "chapterPeakMs", "label": "换章峰值 / ms", "type": "number", "unit": "ms" },
+            { "key": "fullPeakMs", "label": "全程峰值 / ms", "type": "number", "unit": "ms" },
+            { "key": "singleChapter2xSeconds", "label": "单章 2× / 秒", "type": "number", "unit": "s" }
+          ],
+          "rows": [
+            { "round": 1, "durationSeconds": 90.0469, "medianMs": 16.7, "p95Ms": 17.9, "chapterPeakMs": 25.3, "fullPeakMs": 61.1, "singleChapter2xSeconds": 14.995 },
+            { "round": 2, "durationSeconds": 90.0448, "medianMs": 16.7, "p95Ms": 18.0, "chapterPeakMs": 31.3, "fullPeakMs": 49.9, "singleChapter2xSeconds": 14.992 },
+            { "round": 3, "durationSeconds": 90.0290, "medianMs": 16.7, "p95Ms": 17.6, "chapterPeakMs": 34.0, "fullPeakMs": 65.9, "singleChapter2xSeconds": 14.993 }
+          ]
+        }
+      ],
+      "methodology": [
+        {
+          "label": "看哪一项",
+          "text": "网页实时远航由 WebGL 随镜头绘制，画布尺寸会变化。影片按指定时间逐帧采样。原片采用高分辨率分块摄影。三者对应不同的输出条件。"
+        },
+        {
+          "label": "测试方法",
+          "text": "用 Chrome 断网打开完整版。窗口为 1920 × 1080，自动画质，系统允许动态效果。从月岭机位点击远航，等待应用自行停在第 90 秒。计时期间不改时钟、不拖动进度、不截图。"
+        },
+        {
+          "label": "时长与帧间隔",
+          "text": "计时从首个取样点开始，加回已播放的片内时间。帧间隔统计剔除起始一秒、未前进和资源准备中的回调。P95 表示 95% 的样本不高于该值。全程峰值另计起步和慢帧，换章峰值取两个换章点前后约 0.19 秒内的最大值。"
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "number": "02",
+      "title": "动态分辨率",
+      "anchor": "#resolution",
+      "intro": "三轮在 2560 × 1440 下累计分别停留 66.32、55.00、60.85 秒。优化巡航预载后，重新打开最终构建复测，远航用时 90.0275 秒，中位数 16.7 ms，P95 为 18.0 ms。",
+      "resolutions": [
+        { "id": "fhd", "label": "1920 × 1080", "width": 1920, "height": 1080, "color": "#537ca8" },
+        { "id": "qhd-plus", "label": "2400 × 1350", "width": 2400, "height": 1350, "color": "#62bcb2" },
+        { "id": "qhd", "label": "2560 × 1440", "width": 2560, "height": 1440, "color": "#eac389" }
+      ],
+      "timeline": {
+        "unit": "s",
+        "totalSeconds": 90,
+        "rounds": [
+          {
+            "round": 1,
+            "segments": [
+              { "start": 0, "end": 3.42, "resolution": "fhd" },
+              { "start": 3.42, "end": 7.11, "resolution": "qhd-plus" },
+              { "start": 7.11, "end": 70.62, "resolution": "qhd" },
+              { "start": 70.62, "end": 87.20, "resolution": "qhd-plus" },
+              { "start": 87.20, "end": 90.00, "resolution": "qhd" }
+            ]
+          },
+          {
+            "round": 2,
+            "segments": [
+              { "start": 0, "end": 3.44, "resolution": "fhd" },
+              { "start": 3.44, "end": 7.12, "resolution": "qhd-plus" },
+              { "start": 7.12, "end": 62.13, "resolution": "qhd" },
+              { "start": 62.13, "end": 63.29, "resolution": "qhd-plus" },
+              { "start": 63.29, "end": 90.00, "resolution": "fhd" }
+            ]
+          },
+          {
+            "round": 3,
+            "segments": [
+              { "start": 0, "end": 3.43, "resolution": "fhd" },
+              { "start": 3.43, "end": 7.12, "resolution": "qhd-plus" },
+              { "start": 7.12, "end": 67.98, "resolution": "qhd" },
+              { "start": 67.98, "end": 69.68, "resolution": "qhd-plus" },
+              { "start": 69.68, "end": 90.00, "resolution": "fhd" }
+            ]
+          }
+        ]
+      },
+      "metrics": [
+        {
+          "id": "resolution-durations",
+          "title": "各分辨率的累计停留时长",
+          "source": "report/v19.html#resolution",
+          "columns": [
+            { "key": "round", "label": "轮次", "type": "integer" },
+            { "key": "fhdSeconds", "label": "1920 × 1080 / 秒", "type": "number", "unit": "s" },
+            { "key": "qhdPlusSeconds", "label": "2400 × 1350 / 秒", "type": "number", "unit": "s" },
+            { "key": "qhdSeconds", "label": "2560 × 1440 / 秒", "type": "number", "unit": "s" }
+          ],
+          "rows": [
+            { "round": 1, "fhdSeconds": 3.400, "qhdPlusSeconds": 20.282, "qhdSeconds": 66.318 },
+            { "round": 2, "fhdSeconds": 30.152, "qhdPlusSeconds": 4.850, "qhdSeconds": 54.997 },
+            { "round": 3, "fhdSeconds": 23.762, "qhdPlusSeconds": 5.384, "qhdSeconds": 60.854 }
+          ]
+        }
+      ],
+      "retest": {
+        "seconds": 90.0275,
+        "medianMs": 16.7,
+        "p95Ms": 18.0
+      },
+      "manualPresets": [
+        { "name": "精细", "state": "静止", "width": 3072, "height": 1728 },
+        { "name": "电影 · 4K", "state": "静止", "width": 3840, "height": 2160 },
+        { "name": "极致 · 5K", "state": "运动", "width": 5120, "height": 2880 },
+        { "name": "极致 · 5K", "state": "静止", "width": 5760, "height": 3240 }
+      ],
+      "notes": [
+        "自动档会在 1080p 至 1440p 之间调整。",
+        "WebGL 2 的非流畅档暂停后可累积 8 个偏移样本。",
+        "升档还要看内存、像素比、窗口和持续负载。较弱设备可能低于 1080p。",
+        "手动画质尺寸不能保证对应档位的实时帧率。"
+      ]
+    },
+    {
+      "id": "passages",
+      "number": "03",
+      "title": "巡航转场修正",
+      "anchor": "#passages",
+      "intro": "旧巡航最初只预取高清底图。两次实测中，极光到木星的更新间隔峰值分别为 754.8 和 635.9 ms。补上局部云场和着色器预载后，两次五站巡航分别用时 60.246 和 60.212 秒，全程更新间隔峰值分别降到 26.2 和 28.3 ms。实测进入木星这段最长更新间隔为 25 ms。十星巡航用时 100.422 秒。十个天体均按顺序抵达，两条线路都没有出现时间倒退、无效画布或漏站。另测了暂停、收藏恢复、中途改道和手动接管。",
+      "beforeAfter": {
+        "beforePeakGapMs": [754.8, 635.9],
+        "after": [
+          { "route": "五站巡航", "seconds": 60.246, "peakGapMs": 26.2 },
+          { "route": "五站巡航", "seconds": 60.212, "peakGapMs": 28.3 }
+        ]
+      },
+      "jupiterMaxGapMs": 25,
+      "tenStarSeconds": 100.422,
+      "checkedBehaviors": ["暂停", "收藏恢复", "中途改道", "手动接管"],
+      "passedChecks": [
+        "十个天体均按顺序抵达",
+        "两条线路都没有出现时间倒退、无效画布或漏站"
+      ]
+    },
+    {
+      "id": "tests",
+      "number": "04",
+      "title": "交互与画质复核",
+      "anchor": "#tests",
+      "intro": "下表列出覆盖范围。证据文件位于源码包的 tests/v19 目录，后缀为 .json。",
+      "evidencePath": "tests/v19",
+      "evidenceFormat": "json",
+      "items": [
+        {
+          "id": "galaxy-home",
+          "title": "银河首页",
+          "summary": "新装和迁入旧设置时，约 3 秒内时钟分别前进 3.00 和 3.00 秒。新版自选静止、手动暂停和系统减弱动态均保持静止。四种状态都没有时间浮钮。",
+          "evidence": ["migration", "legacy"]
+        },
+        {
+          "id": "crossing",
+          "title": "跨越银河",
+          "summary": "首页就绪后 170 ms 即出发，实测 6.017 秒抵达。先停留 4.3 秒再出发，实测 4.855 秒抵达。两次测试中，太阳系可见前均已备妥画布，遮罩未倒退。",
+          "evidence": ["crossing"]
+        },
+        {
+          "id": "voyage-geometry",
+          "title": "镜头轨迹",
+          "summary": "8 种画幅，43,208 个实时远航数值样本。按 24 和 60 帧步长比较两处剪辑，选定弧光点的移动方向最大变化 3.47°。另检查 1,036 条转场路径，共 79,852 个姿态，未检出空场或无效坐标。",
+          "evidence": ["voyage-geometry", "routes"]
+        },
+        {
+          "id": "seams",
+          "title": "换章和倒拖",
+          "summary": "0.25×、0.5×、1× 和 2× 各跨越两处换章。反复拖动后重取第 29.96、30、59.96、60、83、83.75 秒，在 1280 × 720、暂停精修完成后，6 组屏幕图像逐像素一致。",
+          "evidence": ["seams", "controls"]
+        },
+        {
+          "id": "reconstruction",
+          "title": "运动细节",
+          "summary": "在 1600 × 900 比较 17 组运动重投影与同秒直接绘制。各组 RGB 通道平均绝对差最大为 1.34 / 255。换章和快速冰群样本均丢弃历史帧。均值不能排除局部差异。",
+          "evidence": ["reconstruction"]
+        },
+        {
+          "id": "textures",
+          "title": "纹理和摄影",
+          "summary": "15 个场景的流式纹理与直接上传结果逐像素一致。16 组拼接中，远航取样帧的最大通道差为 0，其余场景最多为 1 / 255。8 张 PNG 均核对尺寸、数据块校验和、高清标识及重新导入后的片内时间。",
+          "evidence": ["stream", "tiles", "film-prints"]
+        },
+        {
+          "id": "interface",
+          "title": "界面和操作",
+          "summary": "中文、英文、日文共 18 种语言与窗口组合，检查 162 个界面状态。另测触屏、横竖屏切换、双指缩放、快捷键、收起界面、声音、旧手记与 22 个直达链接。",
+          "evidence": ["layout", "touch", "links", "interface"]
+        },
+        {
+          "id": "compatibility",
+          "title": "兼容路径",
+          "summary": "十个天体在完整版和载入高清包后的轻量版均正常。验证 WebGL 2、WebGL 1 与静态兼容图版。通过本机服务加载后断网重开，两套缓存路径均能浏览十个天体。",
+          "evidence": ["quality", "passage", "cache-webgl", "cache-canvas"]
+        },
+        {
+          "id": "comparison",
+          "title": "素材对照",
+          "summary": "两版各取 24 帧，统一按 1600 × 900、高清纹理与 4 次子像素采样绘制。画廊已检查拖动分界、键盘、触屏、24 对图像与 8 张本地原片。",
+          "evidence": ["compare", "gallery"]
+        },
+        {
+          "id": "ephemeris",
+          "title": "天体位置",
+          "summary": "用项目内保存的 Horizons 参考矢量检查十个目标各 12 个时刻。样本位置差最大 0.335 km，方向差最大 0.0018 角秒。只比较这些坐标样本，未评价近景光照或食影精度。",
+          "evidence": ["numerical"]
+        }
+      ]
+    },
+    {
+      "id": "movie",
+      "number": "05",
+      "title": "影片与原片",
+      "anchor": "#movie",
+      "intro": "逐帧生成的 MP4 共 5,400 帧，3840 × 2160，90 秒，H.264，90 个关键帧。音频为 48 kHz、双声道 AAC-LC。从最终容器重新读取两个采样表，解码 5,400 张视频帧与 4,219 个音频包，逐帧检查尺寸及时间戳。按 160 × 90 大小复核相邻的解码帧，未发现完全重复的画面。另外在播放器中分别定位 25 个时刻，并从头连续播放。并行测试时播放器记录 67 帧掉帧，单独复播记录 0 帧掉帧。该数据反映当时的解码与显示负载。网页音景和影片配乐是两套独立的声音实现。",
+      "film": {
+        "container": "MP4",
+        "frames": 5400,
+        "width": 3840,
+        "height": 2160,
+        "durationSeconds": 90,
+        "codec": "H.264",
+        "keyframes": 90,
+        "audio": "48 kHz · 双声道 · AAC-LC",
+        "decodedVideoFrames": 5400,
+        "decodedAudioPackets": 4219,
+        "seekPoints": 25,
+        "droppedFramesParallel": 67,
+        "droppedFramesSolo": 0,
+        "duplicateFrameCheckSize": "160 × 90",
+        "duplicateFramesFound": 0
+      },
+      "photos": [
+        { "id": "first-light", "caption": "月岭初光", "timeSeconds": 4, "width": 5760, "height": 3240, "file": "Asteria-V19-first-light-6K.png" },
+        { "id": "earthrise", "caption": "地球离岭", "timeSeconds": 22, "width": 7680, "height": 4320, "file": "Asteria-V19-earthrise-8K.png" },
+        { "id": "transit", "caption": "卫星过境", "timeSeconds": 39, "width": 5760, "height": 3240, "file": "Asteria-V19-transit-6K.png" },
+        { "id": "storm", "caption": "回望风眼", "timeSeconds": 52, "width": 7680, "height": 4320, "file": "Asteria-V19-storm-8K.png" },
+        { "id": "rings", "caption": "环影展开", "timeSeconds": 64, "width": 11520, "height": 6480, "file": "Asteria-V19-rings-12K.png" },
+        { "id": "eclipse", "caption": "一瞬遮日", "timeSeconds": 83, "width": 5760, "height": 3240, "file": "Asteria-V19-eclipse-6K.png" },
+        { "id": "return", "caption": "日光初返", "timeSeconds": 83.75, "width": 7680, "height": 4320, "file": "Asteria-V19-return-8K.png" },
+        { "id": "far-shore", "caption": "光的远岸", "timeSeconds": 90, "width": 5760, "height": 3240, "file": "Asteria-V19-far-shore-6K.png" }
+      ]
+    },
+    {
+      "id": "limits",
+      "number": "06",
+      "title": "复测条件与边界",
+      "anchor": "#limits",
+      "intro": "所有结论均按测试条件解释。",
+      "items": [
+        {
+          "id": "interrupted-run",
+          "text": "一次早期测试记录到约 39.7 秒的长停顿，整轮用时约 129.5 秒。该轮单列为中断样本，未计入上方三轮连续测试。原因未被独立确认。测试文件保留了停顿记录。"
+        },
+        {
+          "id": "single-machine",
+          "text": "全部正式成绩来自同一台电脑。手机横竖屏与触控为桌面 Chrome 设备仿真，尚未覆盖实体手机、Safari、Firefox 或不同显卡。手动画质尺寸不能保证对应档位的实时帧率。"
+        },
+        {
+          "id": "no-webgl",
+          "text": "无 WebGL 时改用明确标注的静态图版。远航每 5 秒提供一帧，并补充 3 个独立机位。此模式没有自由环绕和实时巡航。WebGL 1 采用兼容着色，不启用 WebGL 2 的运动重投影和静态多帧精修。"
+        },
+        {
+          "id": "art-direction",
+          "text": "行星底图有独立分辨率。月面近处地形、云流、卫星投影、环尘、冰晶、遮日时序和色彩经过艺术设计。90 秒镜头按片内时间编排，不代表当日天象或真实航行速度。"
+        }
+      ]
+    }
+  ],
+  "externalFiles": [
+    {
+      "path": "Asteria-V19-offline.html",
+      "kind": "page",
+      "label": "实时远航页面",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    },
+    {
+      "path": "Asteria-V19-gallery.html",
+      "kind": "page",
+      "label": "对照画廊",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    },
+    {
+      "path": "Asteria-V19-voyage.mp4",
+      "kind": "video",
+      "label": "影片",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    },
+    {
+      "path": "Asteria-V19-first-light-6K.png",
+      "kind": "image",
+      "label": "月岭初光",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    },
+    {
+      "path": "Asteria-V19-earthrise-8K.png",
+      "kind": "image",
+      "label": "地球离岭",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    },
+    {
+      "path": "Asteria-V19-transit-6K.png",
+      "kind": "image",
+      "label": "卫星过境",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    },
+    {
+      "path": "Asteria-V19-storm-8K.png",
+      "kind": "image",
+      "label": "回望风眼",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    },
+    {
+      "path": "Asteria-V19-rings-12K.png",
+      "kind": "image",
+      "label": "环影展开",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    },
+    {
+      "path": "Asteria-V19-eclipse-6K.png",
+      "kind": "image",
+      "label": "一瞬遮日",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    },
+    {
+      "path": "Asteria-V19-return-8K.png",
+      "kind": "image",
+      "label": "日光初返",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    },
+    {
+      "path": "Asteria-V19-far-shore-6K.png",
+      "kind": "image",
+      "label": "光的远岸",
+      "includedInRepository": false,
+      "note": "外部发行文件；报告中的跳转保留原地址，需与发行包同目录放置。"
+    }
+  ],
+  "attribution": [
+    "行星底图改编自 Solar System Scope（CC BY 4.0），经缩放、重投影、调色与重新照明。",
+    "月面资料来自 NASA / GSFC / Arizona State University、LROC 和 LOLA。",
+    "星历来自 NASA / JPL DE440s。"
+  ]
+}
