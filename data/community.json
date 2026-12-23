@@ -1,0 +1,63 @@
+{
+  "$schema": "./community.schema.json",
+  "schemaVersion": "1.0.0",
+  "policy": "记录层（report/v19.html 的正文与 data/v19.json 的既有字段）不在这里修改。补充说明与勘误提案都写在本文件，勘误由维护者在记录修订中处理。",
+  "chapters": {
+    "performance": {
+      "notes": [
+        {
+          "id": "timing-scope",
+          "kind": "context",
+          "text": "校正用时的口径是「计时从首个取样点开始，加回已播放的片内时间」。换章峰值只取两个换章点前后约 0.19 秒内的最大值，因此不能和全程峰值直接比较。",
+          "author": "@asteria"
+        }
+      ],
+      "errata": []
+    },
+    "resolution": {
+      "notes": [
+        {
+          "id": "switch-not-fixed",
+          "kind": "note",
+          "text": "三轮的升降档时刻并不相同，档位切换取决于当时的持续负载，而不是固定时间表。读停留时长时，先看那一轮的升降档点。",
+          "author": "@asteria"
+        }
+      ],
+      "errata": []
+    },
+    "limits": {
+      "notes": [
+        {
+          "id": "interrupted-separate",
+          "kind": "context",
+          "text": "中断样本单独列出，是因为那一轮长停顿的原因未被独立确认。把它并入三轮连续测试一起平均，会掩盖停顿本身。",
+          "author": "@asteria"
+        }
+      ],
+      "errata": []
+    },
+    "movie": {
+      "notes": [
+        {
+          "id": "two-audio-stacks",
+          "kind": "question",
+          "text": "网页音景与影片配乐是两套独立的声音实现。若要比较两者的响度或动态，需要先约定同一个测量口径，这一段目前没有数据。",
+          "author": "@asteria"
+        }
+      ],
+      "errata": []
+    }
+  },
+  "glossary": [
+    {
+      "term": "校正用时",
+      "definition": "把首个取样点之前的片内时间加回后得到的用时，可与 90 秒片长直接比较。",
+      "author": "@asteria"
+    },
+    {
+      "term": "换章峰值",
+      "definition": "两个换章点前后一小段窗口内的最大帧间隔，用来观察转场瞬间的抖动。",
+      "author": "@asteria"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/asteria/community.schema.json",
+  "title": "星海漫游 Asteria 社区层数据",
+  "description": "社区可编辑层：章节补充说明、勘误提案与术语。记录层（report/ 与 data/v19.json 的既有字段）不在此文件内修改；勘误只登记提案，由维护者在记录修订中处理。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "policy", "chapters", "glossary"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "policy": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 300,
+      "description": "一句话说明记录层为何不可改、勘误如何处理。"
+    },
+    "chapters": {
+      "type": "object",
+      "description": "键名必须是 data/v19.json 中已有的章节 id。",
+      "propertyNames": { "pattern": "^(performance|resolution|passages|tests|movie|limits)$" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["notes", "errata"],
+        "properties": {
+          "notes": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "kind", "text", "author"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{2,39}$",
+                  "description": "章节内唯一；用于评论、提交信息与后续引用。"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": ["note", "context", "question"],
+                  "description": "note 补充说明，context 背景口径，question 待解疑问。"
+                },
+                "text": { "type": "string", "minLength": 8, "maxLength": 600 },
+                "author": {
+                  "type": "string",
+                  "pattern": "^@?[\\w\\u4e00-\\u9fa5.-]{2,32}$",
+                  "description": "GitHub 用户名或公开署名，合并后写入发布说明。"
+                }
+              }
+            }
+          },
+          "errata": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "path", "from", "to", "reason", "evidence", "status"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,39}$" },
+                "path": {
+                  "type": "string",
+                  "description": "指向 data/v19.json 的路径，例如 chapters[0].metrics[0].rows[0].p95Ms。"
+                },
+                "from": {
+                  "type": ["number", "string"],
+                  "description": "当前记录值，必须与 data/v19.json 完全一致；用于防止记错原值。"
+                },
+                "to": {
+                  "type": ["number", "string"],
+                  "description": "建议值，必须与原值不同。"
+                },
+                "reason": { "type": "string", "minLength": 10, "maxLength": 600 },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 240,
+                  "description": "原文位置（report/v19.html#anchor）或仓库内证据路径。"
+                },
+                "status": { "type": "string", "enum": ["proposed"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["term", "definition", "author"],
+        "properties": {
+          "term": { "type": "string", "minLength": 2, "maxLength": 24 },
+          "definition": { "type": "string", "minLength": 8, "maxLength": 240 },
+          "author": { "type": "string", "pattern": "^@?[\\w\\u4e00-\\u9fa5.-]{2,32}$" }
+        }
+      }
+    }
+  }
+}

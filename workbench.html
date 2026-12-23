@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共创台 · 一起改一章 · 星海漫游 Asteria</title>
+<meta name="description" content="星海漫游 Asteria 共创台：在浏览器里为验收记录的某一章补充说明、提出勘误，或直接改文档小节；实时校验、离线可用，最后生成可提交的补丁与 PR 描述。">
+<meta name="theme-color" content="#070d16">
+<meta property="og:title" content="共创台 · 星海漫游 Asteria">
+<meta property="og:description" content="选一章、改一处、实时校验、下载补丁。纯前端、离线可开、零联网依赖。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/workbench.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="wb">
+<a class="skip" href="#wb-main">跳到正文</a>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="星海漫游 Asteria 项目首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="#3a4f68" stroke-width="1"/>
+        <circle cx="16" cy="16" r="9.5" fill="none" stroke="#243447" stroke-width="1" stroke-dasharray="2 4"/>
+        <path d="M16 6.4l2.3 6.9 6.9 2.3-6.9 2.3L16 24.8l-2.3-6.9L6.8 15.6l6.9-2.3z" fill="#edd09f"/>
+      </svg>
+      <span class="brand-text"><b>星海漫游</b><small>ASTERIA</small></span>
+    </a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="index.html">项目</a>
+      <a href="report/v19.html">验收记录</a>
+      <a href="workbench.html" aria-current="page">共创台</a>
+      <a href="docs/00-manifesto.md">宣言</a>
+      <a href="CONTRIBUTING.md">贡献指南</a>
+    </nav>
+    <a class="release-chip" href="report/v19.html"><i aria-hidden="true"></i>V19 · 光的远岸</a>
+  </div>
+</header>
+
+<main id="wb-main" class="wrap wb-shell">
+  <header class="wb-hero">
+    <p class="eyebrow">CO-CREATION WORKBENCH · 离线可用</p>
+    <h1>共创台：选一章，改一处。</h1>
+    <p class="lede">左边选章节或文档小节，中间编辑，右边实时校验。记录层（验收记录正文与 <code>data/v19.json</code>）只读；你写下的补充说明、勘误提案与文档修订会生成一份补丁文件，配上 PR 描述就能提交。整个过程只在本机浏览器里完成，不发请求、不上传内容。</p>
+    <ul class="wb-meta">
+      <li><b>记录层</b>只读，勘误以提案形式登记</li>
+      <li><b>社区层</b><code>data/community.json</code> 可增删改</li>
+      <li><b>文档层</b><code>docs/*.md</code> 的小节正文可改</li>
+      <li><b>校验</b>与 <code>scripts/</code> 共用同一份规则</li>
+    </ul>
+    <p class="wb-repo" id="repo-note" hidden></p>
+    <div class="wb-author">
+      <label for="author">公开署名</label>
+      <input id="author" name="author" type="text" autocomplete="nickname" spellcheck="false" placeholder="@your-name" aria-describedby="author-hint">
+      <span class="hint" id="author-hint">写进新增条目的 author 字段，合并后会出现在发布说明里。</span>
+      <button class="btn small ghost" type="button" id="reset-draft">清空本地草稿</button>
+    </div>
+    <p class="wb-status" id="draft-note" hidden></p>
+  </header>
+
+  <div class="wb-grid">
+    <aside class="wb-side">
+      <nav class="side-block" aria-labelledby="side-chapters">
+        <h2 id="side-chapters">验收记录 · 六章</h2>
+        <ol class="side-list">
+          <li><a id="performance" href="#performance" data-target="chapter:performance"><span class="no">01</span>实时远航</a></li>
+          <li><a id="resolution" href="#resolution" data-target="chapter:resolution"><span class="no">02</span>动态分辨率</a></li>
+          <li><a id="passages" href="#passages" data-target="chapter:passages"><span class="no">03</span>巡航转场修正</a></li>
+          <li><a id="tests" href="#tests" data-target="chapter:tests"><span class="no">04</span>交互与画质复核</a></li>
+          <li><a id="movie" href="#movie" data-target="chapter:movie"><span class="no">05</span>影片与原片</a></li>
+          <li><a id="limits" href="#limits" data-target="chapter:limits"><span class="no">06</span>复测条件与边界</a></li>
+        </ol>
+      </nav>
+      <nav class="side-block" aria-labelledby="side-community">
+        <h2 id="side-community">社区层 · 共享词表</h2>
+        <ul class="side-list">
+          <li><a id="glossary" href="#glossary" data-target="glossary:">术语表</a></li>
+        </ul>
+      </nav>
+      <nav class="side-block" aria-labelledby="side-docs">
+        <h2 id="side-docs">文档 · 可编辑小节</h2>
+        <ul class="side-list doc-list">
+          <li><a id="docs-00-manifesto-md" href="#docs-00-manifesto-md" data-target="doc:docs/00-manifesto.md">共创宣言与协作模型</a></li>
+          <li><a id="docs-01-structure-md" href="#docs-01-structure-md" data-target="doc:docs/01-structure.md">项目结构与技术说明</a></li>
+          <li><a id="docs-02-v19-summary-md" href="#docs-02-v19-summary-md" data-target="doc:docs/02-v19-summary.md">V19 验收摘要</a></li>
+          <li><a id="docs-03-data-dictionary-md" href="#docs-03-data-dictionary-md" data-target="doc:docs/03-data-dictionary.md">数据字典与内容规范</a></li>
+          <li><a id="docs-04-roadmap-md" href="#docs-04-roadmap-md" data-target="doc:docs/04-roadmap.md">路线图</a></li>
+          <li><a id="docs-05-publishing-md" href="#docs-05-publishing-md" data-target="doc:docs/05-publishing.md">发布与托管</a></li>
+          <li><a id="readme-md" href="#readme-md" data-target="doc:README.md">README</a></li>
+          <li><a id="docs-readme-md" href="#docs-readme-md" data-target="doc:docs/README.md">文档索引</a></li>
+          <li><a id="contributing-md" href="#contributing-md" data-target="doc:CONTRIBUTING.md">贡献指南</a></li>
+        </ul>
+      </nav>
+      <p class="side-note">改动只存在这台机器的浏览器里。生成补丁后，用 <code>git apply</code> 落到仓库，再按贡献指南提交。</p>
+    </aside>
+
+    <div class="wb-work">
+      <section class="panel" id="panel" aria-label="编辑区">
+        <p class="panel-empty">正在载入共创台…</p>
+      </section>
+      <noscript>
+        <p class="panel-empty">共创台需要 JavaScript：编辑、校验与补丁生成都在浏览器里完成，没有服务端可以代劳。验收记录本身不需要脚本，可直接<a href="report/v19.html">阅读原文</a>。</p>
+      </noscript>
+    </div>
+
+    <aside class="wb-inspect">
+      <section class="card" aria-labelledby="check-title">
+        <div class="card-head">
+          <h2 id="check-title">实时校验</h2>
+          <div class="chips" id="check-chips" aria-live="polite"></div>
+        </div>
+        <ul class="issues" id="check-list"></ul>
+        <p class="hint">规则来自 <code>assets/js/rules.js</code>，与 <code>node scripts/validate.mjs</code> 跑的是同一份实现。标为「提示」的不阻塞提交。</p>
+      </section>
+
+      <section class="card" aria-labelledby="out-title">
+        <div class="card-head">
+          <h2 id="out-title">可提交产物</h2>
+        </div>
+        <div id="out-body">
+          <p class="hint">还没有改动。编辑任意字段后，这里会生成补丁与 PR 描述。</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-bottom">
+      <span>纯静态 · 离线可开 · 无 CDN · 无追踪</span>
+      <span><a href="index.html">项目首页</a> · <a href="report/v19.html">验收记录</a> · <a href="CONTRIBUTING.md">贡献指南</a> · <a href="docs/00-manifesto.md">共创宣言</a></span>
+      <span>© 2026 Asteria contributors</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/rules.js"></script>
+<script src="assets/js/diff.js"></script>
+<script src="data/bundle.js"></script>
+<script src="assets/js/workbench.js" defer></script>
+</body>
+</html>
