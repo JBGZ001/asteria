@@ -6,14 +6,16 @@ body:
   - type: markdown
     attributes:
       value: |
-        提案先讨论范围，再写代码。请说明它属于哪一层：记录层、数据层、站点与文档层，或发行层。
+        提案先讨论范围，再写代码。请说明它属于哪一层：记录层、数据层、社区层、站点与文档层，或发行层。
+        如果改动只涉及章节补充说明、术语或文档小节，可以直接用仓库根目录的 `workbench.html`（共创台）改完导补丁，不必先开 Issue。
   - type: dropdown
     id: layer
     attributes:
       label: 所属层
       options:
         - "记录层：report/v19.html（只接受标注、排版与可访问性修订）"
-        - "数据层：data/（只做与原文一致的转录）"
+        - "数据层：data/v19.json（只做与原文一致的转录）"
+        - "社区层：data/community.json（补充说明、勘误提案、术语）"
         - "站点与文档层：index.html、assets/、docs/、scripts/"
         - "发行层：实时页面、画廊、影片、原片（不在本仓库）"
         - "不确定"

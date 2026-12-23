@@ -8,6 +8,8 @@ body:
       value: |
         数据层只做与原文一致的转录。请先打开 `report/v19.html` 找到对应章节，再填写下面的内容。
         如果认为**原文本身**有误，请在“依据”中说明，并明确这是记录修订，而不是数据转录修正。
+
+        > 更省事的做法：打开仓库根目录的 `workbench.html`（共创台），选章节 → 「新增勘误提案」→ 填建议值与依据 → 导出 `.patch`。校验通过后把补丁与 PR 描述一起提交，本 Issue 只用来讨论依据。
   - type: dropdown
     id: chapter
     attributes:
@@ -66,3 +68,4 @@ body:
       options:
         - label: 我已运行 `node scripts/validate.mjs`，并核对过原文
           required: true
+        - label: 我已在共创台登记为勘误提案，或说明无法使用共创台的原因

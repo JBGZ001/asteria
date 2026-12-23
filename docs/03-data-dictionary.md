@@ -4,12 +4,38 @@
 
 ## 文件
 
-| 文件 | 作用 |
-| --- | --- |
-| `data/v19.json` | V19 的章节、指标表、时间轴、测试项、影片信息、限制条件与发行文件清单 |
-| `data/v19.schema.json` | JSON Schema（2020-12），描述字段形状与枚举值 |
+| 文件 | 层 | 作用 |
+| --- | --- | --- |
+| `data/v19.json` | 记录层 | V19 的章节、指标表、时间轴、测试项、影片信息、限制条件与发行文件清单 |
+| `data/v19.schema.json` | 记录层 | JSON Schema（2020-12），描述字段形状与枚举值 |
+| `data/community.json` | 社区层 | 章节补充说明、勘误提案与术语；用共创台编辑 |
+| `data/community.schema.json` | 社区层 | 社区层结构说明 |
+| `data/bundle.js` | 生成物 | 离线数据包，供 `workbench.html` 在 `file://` 下读取 |
 
-`v19.schema.json` 只描述“长什么样”，不验证“数值对不对”。数值与原文的一致性由 `scripts/check-content.mjs` 检查。
+`*.schema.json` 只描述“长什么样”，不验证“数值对不对”。记录层数值与原文的一致性由 `scripts/check-content.mjs` 检查；社区层与文档规则由 `assets/js/rules.js` 检查（`scripts/check-cocreation.mjs` 用同一份实现复核）。
+
+## 社区层 `community.json`
+
+| 字段 | 类型 | 规则 |
+| --- | --- | --- |
+| `schemaVersion` | string | 必须为 `1.0.0` |
+| `policy` | string | 一句话说明记录层为何不可改、勘误如何处理 |
+| `chapters` | object | 键名必须是记录层已有的章节 id（`performance`、`resolution`、`passages`、`tests`、`movie`、`limits`） |
+| `chapters.*.notes[]` | array | 每条含 `id`、`kind`、`text`、`author`；`kind` 取 `note`、`context`、`question` |
+| `chapters.*.errata[]` | array | 每条含 `id`、`path`、`from`、`to`、`reason`、`evidence`、`status` |
+| `glossary[]` | array | 每条含 `term`、`definition`、`author` |
+
+字段细节：
+
+- `id`：3–40 位小写字母、数字或连字符，章节内唯一，便于在 Issue 与 PR 中引用。
+- `text`：8–600 字，纯文本，不允许 HTML；出现原文之外的数值会给出提示。
+- `author`：2–32 位字母、数字、汉字、点或连字符，可带 `@` 前缀。
+- `errata.path`：指向记录层的路径，例如 `chapters[0].metrics[0].rows[0].p95Ms`。
+- `errata.from`：必须与记录层当前值完全一致，防止记错原值；`to` 必须与原值不同，且类型一致。
+- `errata.status`：固定 `proposed`。勘误是提案，不直接改记录层。
+- `errata.evidence`：原文位置（`report/v19.html#performance`）或仓库内证据路径。
+
+共创台会按这些规则实时校验，并在导出前检查是否还有阻塞项。改了社区层或文档后，记得运行 `node scripts/build-bundle.mjs` 重新生成离线数据包。
 
 ## 顶层字段
 

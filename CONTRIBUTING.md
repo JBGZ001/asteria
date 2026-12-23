@@ -16,6 +16,7 @@
 | --- | --- | --- |
 | 站点与样式 | 移动端排版、对比度、键盘操作、断网表现 | 一名维护者评审 |
 | 文档 | 澄清表述、补充示例、修正失效链接 | 一名维护者评审 |
+| 社区层 | 章节补充说明、术语、勘误提案 | 勘误需附原值与原文位置 |
 | 脚本 | 更强的校验、更清楚的错误提示、零依赖本地服务 | 一名维护者评审 |
 | 数据转录 | 修正字段、补全注释、改进结构 | 数值必须能在原文中找到 |
 | 记录勘误 | 指出原文与测试文件不一致 | 附依据；两名记录维护者复核 |
@@ -30,6 +31,24 @@
 - 提交影片、原片等大体积发行文件。
 
 报告的排版与外链标注可以改，但必须保持原意。校验脚本会逐段比对原文，任何不经意的改动都会被拦下。
+
+## 用共创台提交（推荐）
+
+`workbench.html` 把“改一处”变成了可导出的补丁，不需要在本地搭环境：
+
+1. 打开 `workbench.html`（双击即可，`file://` 也能用），左侧选章节或文档小节。
+2. 记录层数值只读；要写说明就加「补充说明」，要改数字就登记「勘误提案」——原值会自动带出，填建议值、依据与原文位置。
+3. 右侧实时校验：错误会阻塞导出，提示不阻塞。规则与 `scripts/` 共用 `assets/js/rules.js`。
+4. 校验通过后下载 `.patch` 与 PR 描述，然后：
+
+```bash
+git switch -c data/your-topic
+git apply asteria-cocreation-YYYYMMDD.patch
+node scripts/validate.mjs
+git add -A && git commit -m "data(community): 补充 XX 章的口径说明"
+```
+
+仓库地址在 `assets/js/config.js` 里集中配置（占位 `OWNER/asteria`），建仓后替换一次，全站链接与 PR 描述里的仓库地址一起生效。
 
 ## 提交流程
 
@@ -61,9 +80,11 @@ chore: 更新 Pages 工作流
 
 ```bash
 node scripts/serve.mjs --port 8080   # 本地预览
-node scripts/validate.mjs            # 内容 + 链接校验
+node scripts/validate.mjs            # 内容 + 链接 + 共创链路校验
 node scripts/check-content.mjs        # 只校验数据与原文
 node scripts/check-links.mjs          # 只校验链接与资源
+node scripts/check-cocreation.mjs     # 社区层、文档规则与补丁回放
+node scripts/build-bundle.mjs         # 改了 data/ 或 docs/ 后重新生成 data/bundle.js
 ```
 
 修改样式时优先复用 `assets/css/base.css` 中的变量；新增颜色前先确认现有变量是否够用。修改数据时保持原有精度，不要重算或换算。
@@ -77,7 +98,9 @@ node scripts/check-links.mjs          # 只校验链接与资源
 - [ ] 桌面与手机宽度下都检查过；
 - [ ] 键盘可以访问新增的交互元素；
 - [ ] 文案没有引入原文之外的结论；
-- [ ] 没有提交发行文件、临时文件或截图缓存。
+- [ ] 没有提交发行文件、临时文件或截图缓存；
+- [ ] 若改动 `data/`、`docs/`、`README.md` 或 `CONTRIBUTING.md`，已重新运行 `node scripts/build-bundle.mjs`；
+- [ ] 若使用共创台，补丁只包含预期文件，PR 描述里的说明与实际改动一致。
 
 ## 评审标准
 

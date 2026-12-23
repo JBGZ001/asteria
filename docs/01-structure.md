@@ -5,11 +5,15 @@
 ```text
 asteria/
 ├── index.html                 项目首页（纯静态、离线可开）
+├── workbench.html             共创台：编辑社区层与文档小节
 ├── report/
 │   └── v19.html               V19「光的远岸」验收记录，单文件自包含
 ├── data/
-│   ├── v19.json               章节、指标表、测试条件、发行文件清单
-│   └── v19.schema.json        数据结构说明（JSON Schema）
+│   ├── v19.json               记录层：章节、指标表、测试条件、发行文件清单
+│   ├── v19.schema.json        记录层结构说明（JSON Schema）
+│   ├── community.json         社区层：补充说明、勘误提案、术语
+│   ├── community.schema.json  社区层结构说明
+│   └── bundle.js              自动生成的离线数据包（共创台用，勿手改）
 ├── docs/
 │   ├── README.md              文档索引
 │   ├── 00-manifesto.md        共创宣言与协作模型
@@ -17,19 +21,26 @@ asteria/
 │   ├── 02-v19-summary.md      V19 验收摘要
 │   ├── 03-data-dictionary.md  数据字典与内容规范
 │   ├── 04-roadmap.md          路线图
-│   ├── 05-publishing.md       GitHub Pages 发布与托管
-│   └── README.md              文档索引
+│   └── 05-publishing.md       GitHub Pages 发布与托管
 ├── assets/
 │   ├── css/base.css           设计变量、星空背景、导航、页脚、动效
 │   ├── css/home.css           首页布局
+│   ├── css/workbench.css      共创台布局与表单
 │   ├── js/site.js             渐显动效（无依赖、可降级）
+│   ├── js/config.js           仓库地址与模板链接（占位，集中替换）
+│   ├── js/rules.js            共创规则：浏览器与 Node 共用
+│   ├── js/diff.js             unified diff 生成、预览与回放
+│   ├── js/workbench.js        共创台交互
 │   ├── img/favicon.svg        内联绘制的站点图标
-│   ├── img/preview-home.png   首页截图（验收时生成）
-│   └── fonts/                 本地字体与 OFL 许可
+│   ├── img/preview-home.webp  首页截图（验收时生成）
+│   ├── img/preview-workbench.webp  共创台截图（首页懒加载）
+│   └── fonts/                 本地 WOFF2 子集与 OFL 许可
 ├── scripts/
 │   ├── validate.mjs           总校验入口
 │   ├── check-content.mjs      数据与原文比对
 │   ├── check-links.mjs        链接、锚点、资源与联网依赖检查
+│   ├── check-cocreation.mjs   社区层、文档规则、补丁回放与入口检查
+│   ├── build-bundle.mjs       生成 data/bundle.js（--check 只比对）
 │   ├── serve.mjs              零依赖本地静态服务
 │   └── lib/util.mjs           共用工具
 ├── .github/
@@ -54,20 +65,31 @@ asteria/
 - **无第三方包**：`scripts/` 只用 Node.js 标准库；`package.json` 里没有 `dependencies`。
 - **无网络请求**：不加载 CDN、网络字体、第三方脚本、统计或追踪代码。页面内的外链只有署名用途，不参与渲染。
 - **渐进增强**：渐显动效由 `IntersectionObserver` 驱动；脚本不可用或用户开启“减少动态效果”时，内容直接可见。
-- **共享视觉语言**：首页沿用验收记录的深空底色、细线分隔、宋体式标题与等宽数字，颜色变量集中在 `assets/css/base.css` 的 `:root` 中。
+- **共享视觉语言**：首页沿用验收记录的深空底色、细线分隔、宋体式标题与等宽数字，颜色变量集中在 `assets/css/base.css` 的 `:root` 中；`prefers-reduced-motion` 下关闭全部动效与平滑滚动。
+
+## 共创台怎么在离线状态下工作
+
+`file://` 页面无法 `fetch` 本地 JSON，因此共创台不读文件，而是读一个预先生成的经典脚本：
+
+- `scripts/build-bundle.mjs` 把 `data/v19.json`、`data/community.json`、`README.md`、`CONTRIBUTING.md` 与 `docs/*.md` 打包成 `data/bundle.js`（`window.ASTERIA_BUNDLE`，约 74 KB）；
+- 页面载入后，编辑只发生在内存与 `localStorage` 草稿里，不写回源文件；
+- 校验规则放在 `assets/js/rules.js`，用 UMD 包装：浏览器 `<script>` 直接运行，Node 用 `node:vm` 加载同一个文件；
+- 补丁由 `assets/js/diff.js` 生成 unified diff，并提供 `apply()` 用于自检回放；
+- 改过 `data/` 或 `docs/` 后必须重跑 `node scripts/build-bundle.mjs`，`scripts/check-cocreation.mjs` 会比对数据包是否过期。
 
 ## 字体与图标如何本地化
 
 | 资产 | 来源 | 用途 |
 | --- | --- | --- |
-| `assets/fonts/LiberationSerif-Regular.ttf` | Liberation Fonts，SIL OFL 1.1 | 首页标题、章节名的拉丁字形 |
-| `assets/fonts/LiberationMono-Regular.ttf` | Liberation Fonts，SIL OFL 1.1 | 指标数值、编号、代码与航线标注 |
+| `assets/fonts/asteria-serif.woff2` | Liberation Serif 的拉丁子集，SIL OFL 1.1 | 首页标题、章节名的拉丁字形 |
+| `assets/fonts/asteria-mono.woff2` | Liberation Mono 的拉丁子集，SIL OFL 1.1 | 指标数值、编号、代码与航线标注 |
 | `assets/fonts/OFL.txt` | 随字体分发 | 字体许可全文 |
 | `assets/img/favicon.svg` | 仓库内手绘 | 站点图标 |
 
 说明：
 
-- 两个字体文件通过 `@font-face` 本地加载，路径相对 `assets/css/base.css`，不发起任何网络请求。
+- 两个字体用 `pyftsubset` 只保留拉丁字母、数字、标点、箭头与制表符，转成 WOFF2 后各约 12 KB（原始 TTF 合计约 700 KB）。首屏字体体积因此从 700 KB 级降到 24 KB 级，且仍不发起任何网络请求。
+- 字体通过 `@font-face` 以 `font-display: swap` 加载；`file://` 下同样可用（不使用 `preload`，避免跨源预取被浏览器拦截）。
 - 中文字形不使用网络字体。`--serif` 会依次回退到 Songti SC、Noto Serif CJK SC、Source Han Serif SC、SimSun；`--sans` 回退到系统 UI 字体与 PingFang SC / 微软雅黑 / Noto Sans CJK。这样做是为了避免把 20 MB 级别的 CJK 字体塞进仓库，同时保持离线可读。
 - 图标全部是内联 SVG 或 CSS 绘制，没有图标字体。
 - 验收记录页保持单文件：样式内联、首图以内嵌 base64 形式存在，因此即使单独拷走 `report/v19.html` 也能完整显示。
