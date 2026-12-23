@@ -31,6 +31,7 @@
     <nav class="nav" aria-label="站点导航">
       <a href="#about">项目</a>
       <a href="report/v19.html">验收记录</a>
+      <a href="workbench.html">共创台</a>
       <a href="#read">阅读指南</a>
       <a href="#co-create">共创</a>
       <a href="docs/README.md">文档</a>
@@ -47,7 +48,8 @@
       <p class="lede">星海漫游 Asteria 是一个 90 秒的 WebGL 星际远航体验。这个仓库公开它的 V19 验收记录：数据与结论一字不改，另外提供结构化数据、协作规则与静态站点，让记录之外的每一层都可以被编辑、被质疑、被继续创造。</p>
       <div class="actions">
         <a class="btn primary" href="report/v19.html">阅读 V19 验收记录 <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn" href="docs/00-manifesto.md">共创宣言与协作模型</a>
+        <a class="btn" href="workbench.html">打开共创台 · 改一章</a>
+        <a class="btn" href="docs/00-manifesto.md">共创宣言</a>
       </div>
       <p class="hero-note">纯静态 · 离线可开 · 无 CDN · 无第三方脚本</p>
     </div>
@@ -175,52 +177,70 @@
 
     <ol class="chapters reveal">
       <li class="chapter">
-        <a href="report/v19.html#performance">
-          <span class="no">01 / PERFORMANCE</span>
-          <h3>实时远航</h3>
-          <p>三轮完整远航的校正用时、帧间隔中位数、P95 与峰值，以及计时方法与剔除规则。</p>
-          <span class="go">读原文 →</span>
-        </a>
+        <div class="chapter-body">
+          <a class="chapter-main" href="report/v19.html#performance">
+            <span class="no">01 / PERFORMANCE</span>
+            <h3>实时远航</h3>
+            <p>三轮完整远航的校正用时、帧间隔中位数、P95 与峰值，以及计时方法与剔除规则。</p>
+            <span class="go">读原文 →</span>
+          </a>
+          <a class="chapter-edit" href="workbench.html#performance">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </li>
       <li class="chapter">
-        <a href="report/v19.html#resolution">
-          <span class="no">02 / RESOLUTION</span>
-          <h3>动态分辨率</h3>
-          <p>三轮中 1920 × 1080、2400 × 1350 与 2560 × 1440 的停留时长、升降档时刻与手动档位。</p>
-          <span class="go">读原文 →</span>
-        </a>
+        <div class="chapter-body">
+          <a class="chapter-main" href="report/v19.html#resolution">
+            <span class="no">02 / RESOLUTION</span>
+            <h3>动态分辨率</h3>
+            <p>三轮中 1920 × 1080、2400 × 1350 与 2560 × 1440 的停留时长、升降档时刻与手动档位。</p>
+            <span class="go">读原文 →</span>
+          </a>
+          <a class="chapter-edit" href="workbench.html#resolution">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </li>
       <li class="chapter">
-        <a href="report/v19.html#passages">
-          <span class="no">03 / PASSAGES</span>
-          <h3>巡航转场修正</h3>
-          <p>补齐局部云场与着色器预载前后，更新间隔峰值的对比，以及五站与十星巡航用时。</p>
-          <span class="go">读原文 →</span>
-        </a>
+        <div class="chapter-body">
+          <a class="chapter-main" href="report/v19.html#passages">
+            <span class="no">03 / PASSAGES</span>
+            <h3>巡航转场修正</h3>
+            <p>补齐局部云场与着色器预载前后，更新间隔峰值的对比，以及五站与十星巡航用时。</p>
+            <span class="go">读原文 →</span>
+          </a>
+          <a class="chapter-edit" href="workbench.html#passages">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </li>
       <li class="chapter">
-        <a href="report/v19.html#tests">
-          <span class="no">04 / TESTS</span>
-          <h3>交互与画质复核</h3>
-          <p>十组覆盖范围：迁移、跨越银河、镜头轨迹、换章倒拖、运动细节、纹理、界面与兼容路径等。</p>
-          <span class="go">读原文 →</span>
-        </a>
+        <div class="chapter-body">
+          <a class="chapter-main" href="report/v19.html#tests">
+            <span class="no">04 / TESTS</span>
+            <h3>交互与画质复核</h3>
+            <p>十组覆盖范围：迁移、跨越银河、镜头轨迹、换章倒拖、运动细节、纹理、界面与兼容路径等。</p>
+            <span class="go">读原文 →</span>
+          </a>
+          <a class="chapter-edit" href="workbench.html#tests">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </li>
       <li class="chapter">
-        <a href="report/v19.html#movie">
-          <span class="no">05 / FILM</span>
-          <h3>影片与原片</h3>
-          <p>5,400 帧 MP4 的容器、音轨与逐帧检查，以及 8 张 5760 至 11520 像素宽的原片清单。</p>
-          <span class="go">读原文 →</span>
-        </a>
+        <div class="chapter-body">
+          <a class="chapter-main" href="report/v19.html#movie">
+            <span class="no">05 / FILM</span>
+            <h3>影片与原片</h3>
+            <p>5,400 帧 MP4 的容器、音轨与逐帧检查，以及 8 张 5760 至 11520 像素宽的原片清单。</p>
+            <span class="go">读原文 →</span>
+          </a>
+          <a class="chapter-edit" href="workbench.html#movie">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </li>
       <li class="chapter">
-        <a href="report/v19.html#limits">
-          <span class="no">06 / LIMITS</span>
-          <h3>复测条件与边界</h3>
-          <p>中断样本、单机测试范围、无 WebGL 时的替代模式，以及哪些画面属于艺术设计。</p>
-          <span class="go">读原文 →</span>
-        </a>
+        <div class="chapter-body">
+          <a class="chapter-main" href="report/v19.html#limits">
+            <span class="no">06 / LIMITS</span>
+            <h3>复测条件与边界</h3>
+            <p>中断样本、单机测试范围、无 WebGL 时的替代模式，以及哪些画面属于艺术设计。</p>
+            <span class="go">读原文 →</span>
+          </a>
+          <a class="chapter-edit" href="workbench.html#limits">改进这一章<span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </li>
     </ol>
   </section>
@@ -277,6 +297,7 @@
         <p class="note">这个项目的核心约定只有一句：<strong>验收记录是事实层，必须保持原样</strong>；站点、文档、数据转录与脚本是表达层，欢迎持续修改。任何对数值、结论或措辞的改动，都按记录修订流程处理，需要先核对原始发行。</p>
         <p class="note" style="margin-top:12px">提案用 Issue 模板，评审看改动属于哪一层；合并后，贡献会写进发布说明，提交历史就是署名。</p>
         <div class="aside-links">
+          <a href="workbench.html">打开共创台 →</a>
           <a href="docs/00-manifesto.md">共创宣言 →</a>
           <a href="CONTRIBUTING.md">贡献指南 →</a>
           <a href="CODE_OF_CONDUCT.md">行为准则 →</a>
@@ -295,6 +316,11 @@
           <p>只做与原文一致的转录和结构改进。任何数值变化都视为记录修订，必须附上原文位置与说明。</p>
         </li>
         <li class="layer">
+          <span class="tag">社区层</span>
+          <b>data/community.json</b>
+          <p>章节补充说明、勘误提案与术语。用共创台编辑，实时校验后生成补丁；勘误只登记提案，不改记录层。</p>
+        </li>
+        <li class="layer">
           <span class="tag">站点层</span>
           <b>index.html · assets/ · docs/ · scripts/</b>
           <p>直接提案即可，一名维护者评审后合并。样式、文案、无障碍与校验脚本都在这一层。</p>
@@ -310,9 +336,15 @@
     <ol class="flow reveal">
       <li><b data-step="STEP 01">提案</b>用 Issue 模板说明改什么、为什么、影响哪些数值或章节。</li>
       <li><b data-step="STEP 02">定范围</b>维护者确认改动属于哪一层；记录层先回原文核对。</li>
-      <li><b data-step="STEP 03">提交与校验</b>PR 附上 <code>node scripts/validate.mjs</code> 的输出。</li>
+      <li><b data-step="STEP 03">提交与校验</b>在共创台改完，下载补丁与 PR 描述；PR 附上 <code>node scripts/validate.mjs</code> 的输出。</li>
       <li><b data-step="STEP 04">评审与署名</b>一人评审起步；合并后写入发布说明，提交历史即署名。</li>
     </ol>
+
+    <figure class="shot reveal">
+      <img src="assets/img/preview-workbench.webp" width="1200" height="833" loading="lazy" decoding="async"
+           alt="共创台界面：左侧是验收记录六章与文档列表，中间是某一章的记录层数值与社区层编辑区，右侧是实时校验结果和可下载的补丁。">
+      <figcaption>共创台 · 选一章、改一处、实时校验，最后下载补丁与 PR 描述。截图来自本仓库的离线页面。</figcaption>
+    </figure>
   </section>
 
   <section class="wrap section" id="structure">
@@ -327,8 +359,9 @@
     <div class="structure">
       <pre class="tree reveal"><b>asteria/</b>
 ├── <b>index.html</b>         <i>项目首页 · 离线可开</i>
+├── <b>workbench.html</b>     <i>共创台 · 编辑与校验</i>
 ├── <b>report/v19.html</b>    <i>V19 记录原文</i>
-├── <b>data/</b>               <i>指标、条件与 Schema</i>
+├── <b>data/</b>               <i>记录 · 社区层 · Schema</i>
 ├── <b>docs/</b>               <i>六份文档</i>
 ├── <b>scripts/</b>            <i>校验与本地服务</i>
 ├── <b>assets/</b>             <i>样式 · 字体 · 图标</i>
@@ -336,6 +369,7 @@
 └── README · CONTRIBUTING · LICENSE</pre>
       <div class="reveal">
         <div class="tree-links">
+          <a href="workbench.html">共创台</a>
           <a href="docs/00-manifesto.md">共创宣言</a>
           <a href="docs/01-structure.md">结构与技术说明</a>
           <a href="docs/02-v19-summary.md">V19 摘要</a>
@@ -366,6 +400,7 @@
       <div>
         <h3>文档</h3>
         <ul>
+          <li><a href="workbench.html">共创台</a></li>
           <li><a href="docs/00-manifesto.md">共创宣言与协作模型</a></li>
           <li><a href="docs/01-structure.md">项目结构与技术说明</a></li>
           <li><a href="docs/02-v19-summary.md">V19 验收摘要</a></li>
