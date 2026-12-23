@@ -1384,7 +1384,8 @@
 
   function issueHref() {
     if (CONFIG.issueUrl) return CONFIG.issueUrl(CONFIG.issues.templates.data);
-    return "https://github.com/OWNER/asteria/issues/new";
+    if (CONFIG.repoUrl) return CONFIG.repoUrl("issues/new");
+    return "https://github.com/JBGZ001/asteria/issues/new";
   }
 
   function download(name, text, type) {
@@ -1443,7 +1444,9 @@
           "仓库地址仍是占位值（"
         )
       );
-      repoNote.appendChild(h("code", null, ["OWNER/asteria"]));
+      repoNote.appendChild(
+        h("code", null, [CONFIG.repo.owner + "/" + CONFIG.repo.name])
+      );
       repoNote.appendChild(
         document.createTextNode(
           "）。建仓后修改 assets/js/config.js 里的 repo.owner 与 repo.name，首页、共创台与 PR 描述里的链接会一起生效；在此之前，Issue 与 PR 链接只用于预览。"

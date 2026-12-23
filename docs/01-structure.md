@@ -27,7 +27,7 @@ asteria/
 │   ├── css/home.css           首页布局
 │   ├── css/workbench.css      共创台布局与表单
 │   ├── js/site.js             渐显动效（无依赖、可降级）
-│   ├── js/config.js           仓库地址与模板链接（占位，集中替换）
+│   ├── js/config.js           仓库地址与模板链接（集中配置）
 │   ├── js/rules.js            共创规则：浏览器与 Node 共用
 │   ├── js/diff.js             unified diff 生成、预览与回放
 │   ├── js/workbench.js        共创台交互

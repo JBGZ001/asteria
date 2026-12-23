@@ -48,7 +48,7 @@ node scripts/validate.mjs
 git add -A && git commit -m "data(community): 补充 XX 章的口径说明"
 ```
 
-仓库地址在 `assets/js/config.js` 里集中配置（占位 `OWNER/asteria`），建仓后替换一次，全站链接与 PR 描述里的仓库地址一起生效。
+仓库地址在 `assets/js/config.js` 里集中配置，本仓库为 `JBGZ001/asteria`。fork 或迁移时只改那里的 `repo.owner` 与 `repo.name`，全站链接与 PR 描述里的仓库地址会一起生效。
 
 ## 提交流程
 

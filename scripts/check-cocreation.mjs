@@ -186,11 +186,14 @@ for (const file of htmlFiles) {
 }
 
 ok(typeof CONFIG.repoUrl === "function", "config.js 应提供 repoUrl()");
-ok(CONFIG.isPlaceholder(), "仓库地址应保持占位值，建仓后一处替换（assets/js/config.js）");
 ok(
-  CONFIG.repoUrl("issues/new").includes("OWNER/asteria"),
-  "config.js 拼接的仓库地址不符合占位预期",
-  CONFIG.repoUrl("issues/new")
+  /^https:\/\/github\.com\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/.test(CONFIG.repoUrl()),
+  "config.js 拼接的仓库地址格式不对",
+  CONFIG.repoUrl()
+);
+ok(
+  !CONFIG.isPlaceholder(),
+  "仓库地址仍是占位值，请在 assets/js/config.js 填写真实的 owner 与仓库名"
 );
 
 /* ---------- 输出 ---------- */

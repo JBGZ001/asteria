@@ -43,7 +43,7 @@
 
 补丁只触碰 `data/community.json` 与被改过的文档小节，不会改动验收记录正文，也不会改动 `data/v19.json` 的既有数值。勘误一律先登记为 `proposed`，由记录维护者在记录修订中处理。
 
-仓库地址集中在 [`assets/js/config.js`](assets/js/config.js)：建仓后把 `repo.owner` 与 `repo.name` 的占位值换掉，首页、共创台与 PR 描述里的链接会一起生效。
+仓库地址集中在 [`assets/js/config.js`](assets/js/config.js)，本仓库为 `JBGZ001/asteria`；fork 或迁移时只改 `repo.owner` 与 `repo.name`，首页、共创台与 PR 描述里的链接会一起生效。
 
 ## 快速开始
 
