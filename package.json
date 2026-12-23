@@ -11,6 +11,9 @@
     "serve": "node scripts/serve.mjs",
     "validate": "node scripts/validate.mjs",
     "validate:content": "node scripts/check-content.mjs",
-    "validate:links": "node scripts/check-links.mjs"
+    "validate:links": "node scripts/check-links.mjs",
+    "validate:cocreation": "node scripts/check-cocreation.mjs",
+    "build:bundle": "node scripts/build-bundle.mjs",
+    "build:bundle:check": "node scripts/build-bundle.mjs --check"
   }
 }

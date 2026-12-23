@@ -5,7 +5,11 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const scripts = ["scripts/check-content.mjs", "scripts/check-links.mjs"];
+const scripts = [
+  "scripts/check-content.mjs",
+  "scripts/check-links.mjs",
+  "scripts/check-cocreation.mjs",
+];
 let failed = 0;
 
 for (const script of scripts) {
