@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星海漫游 Asteria · 光的远岸 · 一个允许大家一起编辑的开源项目</title>
+<meta name="description" content="星海漫游 Asteria 是一个 90 秒的 WebGL 星际远航体验。这里公开 V19「光的远岸」验收记录、结构化数据与共创规则：记录保持原样，其余部分允许大家一起编辑、创造。">
+<meta name="theme-color" content="#070d16">
+<meta property="og:title" content="星海漫游 Asteria · 光的远岸">
+<meta property="og:description" content="一份保持原样的 V19 验收记录，与一个允许大家一起编辑、创造的开源项目。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="sky" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html" aria-label="星海漫游 Asteria 项目首页">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" fill="none" stroke="#3a4f68" stroke-width="1"/>
+        <circle cx="16" cy="16" r="9.5" fill="none" stroke="#243447" stroke-width="1" stroke-dasharray="2 4"/>
+        <path d="M16 6.4l2.3 6.9 6.9 2.3-6.9 2.3L16 24.8l-2.3-6.9L6.8 15.6l6.9-2.3z" fill="#edd09f"/>
+      </svg>
+      <span class="brand-text"><b>星海漫游</b><small>ASTERIA</small></span>
+    </a>
+    <nav class="nav" aria-label="站点导航">
+      <a href="#about">项目</a>
+      <a href="report/v19.html">验收记录</a>
+      <a href="#read">阅读指南</a>
+      <a href="#co-create">共创</a>
+      <a href="docs/README.md">文档</a>
+    </nav>
+    <a class="release-chip" href="report/v19.html"><i aria-hidden="true"></i>V19 · 光的远岸</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">ASTERIA / OPEN PROJECT · RELEASE 19</p>
+      <h1>让一次 90 秒的远航，<br><em>成为可以一起改的作品。</em></h1>
+      <p class="lede">星海漫游 Asteria 是一个 90 秒的 WebGL 星际远航体验。这个仓库公开它的 V19 验收记录：数据与结论一字不改，另外提供结构化数据、协作规则与静态站点，让记录之外的每一层都可以被编辑、被质疑、被继续创造。</p>
+      <div class="actions">
+        <a class="btn primary" href="report/v19.html">阅读 V19 验收记录 <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="docs/00-manifesto.md">共创宣言与协作模型</a>
+      </div>
+      <p class="hero-note">纯静态 · 离线可开 · 无 CDN · 无第三方脚本</p>
+    </div>
+
+    <figure class="chart-card">
+      <svg viewBox="0 0 520 440" role="img" aria-labelledby="chartTitle chartDesc">
+        <title id="chartTitle">V19 航线示意图</title>
+        <desc id="chartDesc">从月岭出发，经地球、木星、土星，抵达光的远岸，对应记录中的五个机位与 0 到 90 秒的片内时间。</desc>
+        <g fill="none" stroke="#223a52" stroke-width="1">
+          <circle cx="260" cy="208" r="152" opacity=".55"/>
+          <circle cx="260" cy="208" r="96" opacity=".32" stroke-dasharray="2 7"/>
+          <circle cx="260" cy="208" r="34" opacity=".22"/>
+          <path d="M260 48v14M260 354v14M100 208h14M406 208h14" opacity=".5"/>
+        </g>
+        <text x="26" y="34" fill="#7f95ab" font-family="Asteria Mono, monospace" font-size="10" letter-spacing="2">ROUTE / 90 s</text>
+        <g fill="#dfe9f6">
+          <circle class="chart-star" cx="52" cy="72" r="1.3"/>
+          <circle class="chart-star" cx="102" cy="128" r="1"/>
+          <circle class="chart-star" cx="144" cy="56" r="1.5"/>
+          <circle class="chart-star" cx="208" cy="94" r="1"/>
+          <circle class="chart-star" cx="304" cy="60" r="1.2"/>
+          <circle class="chart-star" cx="360" cy="102" r="1"/>
+          <circle class="chart-star" cx="414" cy="150" r="1.4"/>
+          <circle class="chart-star" cx="462" cy="206" r="1"/>
+          <circle class="chart-star" cx="480" cy="268" r="1.2"/>
+          <circle class="chart-star" cx="432" cy="322" r="1"/>
+          <circle class="chart-star" cx="358" cy="356" r="1.3"/>
+          <circle class="chart-star" cx="286" cy="386" r="1"/>
+          <circle class="chart-star" cx="198" cy="368" r="1.2"/>
+          <circle class="chart-star" cx="120" cy="402" r="1"/>
+          <circle class="chart-star" cx="62" cy="302" r="1.3"/>
+          <circle class="chart-star" cx="34" cy="214" r="1"/>
+          <circle class="chart-star" cx="492" cy="86" r="1.1"/>
+          <circle class="chart-star" cx="158" cy="196" r="1"/>
+        </g>
+        <path d="M72 340C128 332 146 316 176 300C230 270 236 240 262 214C300 184 316 178 352 158C400 136 420 116 452 96"
+              fill="none" stroke="#33506c" stroke-width="1.4"/>
+        <path class="chart-arc" d="M72 340C128 332 146 316 176 300C230 270 236 240 262 214C300 184 316 178 352 158C400 136 420 116 452 96"
+              fill="none" stroke="#edd09f" stroke-width="1.4" opacity=".55"/>
+        <g>
+          <circle cx="72" cy="340" r="5.2" fill="#08101a" stroke="#edd09f" stroke-width="1.2"/>
+          <circle cx="72" cy="340" r="1.8" fill="#edd09f"/>
+          <text x="72" y="364" fill="#c5d2e2" font-family="Asteria Mono, monospace" font-size="10.5" text-anchor="middle" letter-spacing="1">月岭 · 4 s</text>
+        </g>
+        <g>
+          <circle cx="176" cy="300" r="5.2" fill="#08101a" stroke="#a7d5ff" stroke-width="1.2"/>
+          <circle cx="176" cy="300" r="1.8" fill="#a7d5ff"/>
+          <text x="176" y="284" fill="#c5d2e2" font-family="Asteria Mono, monospace" font-size="10.5" text-anchor="middle" letter-spacing="1">地球 · 22 s</text>
+        </g>
+        <g>
+          <circle cx="262" cy="214" r="5.2" fill="#08101a" stroke="#edd09f" stroke-width="1.2"/>
+          <circle cx="262" cy="214" r="1.8" fill="#edd09f"/>
+          <text x="276" y="212" fill="#c5d2e2" font-family="Asteria Mono, monospace" font-size="10.5" letter-spacing="1">木星 · 52 s</text>
+        </g>
+        <g>
+          <circle cx="352" cy="158" r="5.2" fill="#08101a" stroke="#a7d5ff" stroke-width="1.2"/>
+          <circle cx="352" cy="158" r="1.8" fill="#a7d5ff"/>
+          <text x="352" y="142" fill="#c5d2e2" font-family="Asteria Mono, monospace" font-size="10.5" text-anchor="middle" letter-spacing="1">土星 · 64 s</text>
+        </g>
+        <g>
+          <circle cx="452" cy="96" r="8" fill="none" stroke="#edd09f" stroke-width=".9" opacity=".5"/>
+          <circle cx="452" cy="96" r="4.4" fill="#08101a" stroke="#edd09f" stroke-width="1.2"/>
+          <circle cx="452" cy="96" r="1.8" fill="#edd09f"/>
+          <text x="452" y="76" fill="#edd09f" font-family="Asteria Mono, monospace" font-size="10.5" text-anchor="middle" letter-spacing="1">光的远岸 · 90 s</text>
+        </g>
+        <g stroke="#2b394c" stroke-width="1">
+          <path d="M40 406h440" opacity=".7"/>
+          <path d="M40 402v8M150 402v8M260 402v8M370 402v8M480 402v8" opacity=".9"/>
+        </g>
+        <g fill="#7f95ab" font-family="Asteria Mono, monospace" font-size="9.5" text-anchor="middle">
+          <text x="40" y="430">0 s</text>
+          <text x="150" y="430">22.5</text>
+          <text x="260" y="430">45</text>
+          <text x="370" y="430">67.5</text>
+          <text x="480" y="430">90</text>
+        </g>
+      </svg>
+      <figcaption>
+        <span>航线示意 · 按记录中的机位与片内时间标注</span>
+        <span>不按真实比例</span>
+      </figcaption>
+      <ul class="chart-legend" aria-label="航线机位与片内时间">
+        <li>月岭<span>4 s</span></li>
+        <li>地球<span>22 s</span></li>
+        <li>木星<span>52 s</span></li>
+        <li>土星<span>64 s</span></li>
+        <li>远岸<span>90 s</span></li>
+      </ul>
+    </figure>
+  </section>
+
+  <section class="wrap" aria-label="关键指标">
+    <div class="stats">
+      <div class="stat">
+        <b>90.03–90.05 s</b>
+        <span>三轮完整远航的校正用时</span>
+        <small>90.0469 / 90.0448 / 90.0290</small>
+      </div>
+      <div class="stat">
+        <b>16.7 ms</b>
+        <span>帧间隔中位数，三轮一致</span>
+        <small>P95 17.6–18.0 ms</small>
+      </div>
+      <div class="stat">
+        <b>11,520 × 6,480</b>
+        <span>本次最大原片尺寸</span>
+        <small>环影展开 · 64 s</small>
+      </div>
+      <div class="stat">
+        <b>5,400 帧</b>
+        <span>逐帧生成的影片</span>
+        <small>3840 × 2160 · 90 s</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="about">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">01 / THE RECORD</p>
+        <h2>一份验收记录，<br>也是一件可以共同维护的作品。</h2>
+      </div>
+      <p>V19「光的远岸」记录了实时远航、动态分辨率、巡航转场、交互与画质、影片与原片，以及复测条件与边界，共六章。原文是中文单文件 HTML，可独立阅读；本仓库为它补上结构化数据、协作规则与离线站点，而不是替它下新的结论。</p>
+    </div>
+
+    <ol class="chapters reveal">
+      <li class="chapter">
+        <a href="report/v19.html#performance">
+          <span class="no">01 / PERFORMANCE</span>
+          <h3>实时远航</h3>
+          <p>三轮完整远航的校正用时、帧间隔中位数、P95 与峰值，以及计时方法与剔除规则。</p>
+          <span class="go">读原文 →</span>
+        </a>
+      </li>
+      <li class="chapter">
+        <a href="report/v19.html#resolution">
+          <span class="no">02 / RESOLUTION</span>
+          <h3>动态分辨率</h3>
+          <p>三轮中 1920 × 1080、2400 × 1350 与 2560 × 1440 的停留时长、升降档时刻与手动档位。</p>
+          <span class="go">读原文 →</span>
+        </a>
+      </li>
+      <li class="chapter">
+        <a href="report/v19.html#passages">
+          <span class="no">03 / PASSAGES</span>
+          <h3>巡航转场修正</h3>
+          <p>补齐局部云场与着色器预载前后，更新间隔峰值的对比，以及五站与十星巡航用时。</p>
+          <span class="go">读原文 →</span>
+        </a>
+      </li>
+      <li class="chapter">
+        <a href="report/v19.html#tests">
+          <span class="no">04 / TESTS</span>
+          <h3>交互与画质复核</h3>
+          <p>十组覆盖范围：迁移、跨越银河、镜头轨迹、换章倒拖、运动细节、纹理、界面与兼容路径等。</p>
+          <span class="go">读原文 →</span>
+        </a>
+      </li>
+      <li class="chapter">
+        <a href="report/v19.html#movie">
+          <span class="no">05 / FILM</span>
+          <h3>影片与原片</h3>
+          <p>5,400 帧 MP4 的容器、音轨与逐帧检查，以及 8 张 5760 至 11520 像素宽的原片清单。</p>
+          <span class="go">读原文 →</span>
+        </a>
+      </li>
+      <li class="chapter">
+        <a href="report/v19.html#limits">
+          <span class="no">06 / LIMITS</span>
+          <h3>复测条件与边界</h3>
+          <p>中断样本、单机测试范围、无 WebGL 时的替代模式，以及哪些画面属于艺术设计。</p>
+          <span class="go">读原文 →</span>
+        </a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="read">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">02 / HOW TO READ</p>
+        <h2>怎么读这份验收记录</h2>
+      </div>
+      <p>记录按章节列出条件与结果，不给总体评分。阅读时先确认条件，再区分指标口径，最后把数值放回原文语境。</p>
+    </div>
+
+    <div class="guide reveal">
+      <article>
+        <span class="step-no">STEP 01</span>
+        <h3>先确认测试条件</h3>
+        <p>全部正式成绩来自同一台电脑：Windows、Chrome 159.0.8154.110、AMD Radeon 760M、Direct3D 11 与 WebGL 2。手机横竖屏与触控为桌面 Chrome 设备仿真，尚未覆盖实体手机、Safari、Firefox 或不同显卡。</p>
+        <a class="more" href="report/v19.html#limits">看第六章的边界 →</a>
+      </article>
+      <article>
+        <span class="step-no">STEP 02</span>
+        <h3>分清指标口径</h3>
+        <p>全片用时、帧间隔中位数、P95、换章峰值与全程峰值不是同一件事。原文写明了计时的起止、剔除起始一秒与资源准备回调的规则，读数前先读方法。</p>
+        <a class="more" href="report/v19.html#performance">看计时方法 →</a>
+      </article>
+      <article>
+        <span class="step-no">STEP 03</span>
+        <h3>用数据交叉核对</h3>
+        <p><a href="data/v19.json">data/v19.json</a> 把章节、指标表与测试条件转成了结构化字段，数值逐项对应原文。你可以用仓库内的校验脚本确认两者没有走样。</p>
+        <a class="more" href="docs/03-data-dictionary.md">读数据字典 →</a>
+      </article>
+      <article>
+        <span class="step-no">STEP 04</span>
+        <h3>认清仓库边界</h3>
+        <p>实时远航页、对照画廊、影片与 8 张原片属于外部发行文件，没有收录在本仓库。报告里的相关链接保留原地址，并标注为「外部发行文件」，避免把缺失当成已有。</p>
+        <a class="more" href="docs/01-structure.md">看仓库结构 →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="co-create">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">03 / CO-CREATION</p>
+        <h2>谁能改什么</h2>
+      </div>
+      <p>记录不可改，其余都可改。分层是为了让数据可信，而不是为了挡住贡献。</p>
+    </div>
+
+    <div class="split">
+      <div class="reveal">
+        <h3>把「一起编辑」写成规则</h3>
+        <p class="note">这个项目的核心约定只有一句：<strong>验收记录是事实层，必须保持原样</strong>；站点、文档、数据转录与脚本是表达层，欢迎持续修改。任何对数值、结论或措辞的改动，都按记录修订流程处理，需要先核对原始发行。</p>
+        <p class="note" style="margin-top:12px">提案用 Issue 模板，评审看改动属于哪一层；合并后，贡献会写进发布说明，提交历史就是署名。</p>
+        <div class="aside-links">
+          <a href="docs/00-manifesto.md">共创宣言 →</a>
+          <a href="CONTRIBUTING.md">贡献指南 →</a>
+          <a href="CODE_OF_CONDUCT.md">行为准则 →</a>
+        </div>
+      </div>
+
+      <ul class="layers reveal">
+        <li class="layer">
+          <span class="tag">记录层</span>
+          <b>report/v19.html</b>
+          <p>数据与结论保持原样。只接受标注、排版与可访问性修订；涉及原文的改动需两名记录维护者复核，并通过数据校验。</p>
+        </li>
+        <li class="layer">
+          <span class="tag">数据层</span>
+          <b>data/v19.json</b>
+          <p>只做与原文一致的转录和结构改进。任何数值变化都视为记录修订，必须附上原文位置与说明。</p>
+        </li>
+        <li class="layer">
+          <span class="tag">站点层</span>
+          <b>index.html · assets/ · docs/ · scripts/</b>
+          <p>直接提案即可，一名维护者评审后合并。样式、文案、无障碍与校验脚本都在这一层。</p>
+        </li>
+        <li class="layer">
+          <span class="tag">发行层</span>
+          <b>实时远航页 · 画廊 · 影片 · 原片</b>
+          <p>不进入本仓库。相关想法请描述需求、验收口径与素材来源，由发行维护者在发行包中实现。</p>
+        </li>
+      </ul>
+    </div>
+
+    <ol class="flow reveal">
+      <li><b data-step="STEP 01">提案</b>用 Issue 模板说明改什么、为什么、影响哪些数值或章节。</li>
+      <li><b data-step="STEP 02">定范围</b>维护者确认改动属于哪一层；记录层先回原文核对。</li>
+      <li><b data-step="STEP 03">提交与校验</b>PR 附上 <code>node scripts/validate.mjs</code> 的输出。</li>
+      <li><b data-step="STEP 04">评审与署名</b>一人评审起步；合并后写入发布说明，提交历史即署名。</li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="structure">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">04 / STRUCTURE</p>
+        <h2>仓库里有什么</h2>
+      </div>
+      <p>一个可离线打开的静态站点，一份保持原样的记录，一套可被脚本校验的数据，以及让协作可持续的规则。</p>
+    </div>
+
+    <div class="structure">
+      <pre class="tree reveal"><b>asteria/</b>
+├── <b>index.html</b>         <i>项目首页 · 离线可开</i>
+├── <b>report/v19.html</b>    <i>V19 记录原文</i>
+├── <b>data/</b>               <i>指标、条件与 Schema</i>
+├── <b>docs/</b>               <i>六份文档</i>
+├── <b>scripts/</b>            <i>校验与本地服务</i>
+├── <b>assets/</b>             <i>样式 · 字体 · 图标</i>
+├── <b>.github/</b>            <i>模板与 Pages 工作流</i>
+└── README · CONTRIBUTING · LICENSE</pre>
+      <div class="reveal">
+        <div class="tree-links">
+          <a href="docs/00-manifesto.md">共创宣言</a>
+          <a href="docs/01-structure.md">结构与技术说明</a>
+          <a href="docs/02-v19-summary.md">V19 摘要</a>
+          <a href="docs/03-data-dictionary.md">数据字典</a>
+          <a href="docs/04-roadmap.md">路线图</a>
+          <a href="docs/05-publishing.md">发布与托管</a>
+          <a href="data/v19.json">v19.json</a>
+          <a href="README.md">README</a>
+        </div>
+        <p class="note">站点不使用 CDN、不加载网络字体、不运行第三方脚本，也不做任何追踪。断网后直接打开 index.html 即可浏览；用本地静态服务打开时，报告内的锚点与文档链接会更稳定。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 6.4l2.3 6.9 6.9 2.3-6.9 2.3L16 24.8l-2.3-6.9L6.8 15.6l6.9-2.3z" fill="#edd09f"/>
+          </svg>
+          星海漫游 <span style="font:10px var(--mono);letter-spacing:.2em;color:var(--tint)">ASTERIA</span>
+        </div>
+        <p class="statement">记录保持原样，其余允许大家一起编辑、创造。</p>
+      </div>
+      <div>
+        <h3>文档</h3>
+        <ul>
+          <li><a href="docs/00-manifesto.md">共创宣言与协作模型</a></li>
+          <li><a href="docs/01-structure.md">项目结构与技术说明</a></li>
+          <li><a href="docs/02-v19-summary.md">V19 验收摘要</a></li>
+          <li><a href="docs/03-data-dictionary.md">数据字典与内容规范</a></li>
+          <li><a href="docs/04-roadmap.md">路线图</a></li>
+          <li><a href="docs/05-publishing.md">GitHub Pages 发布</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>许可与署名</h3>
+        <p class="foot-license">代码以 MIT 许可发布，记录、数据与文档以 CC BY 4.0 许可发布。底图改编自 <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>（CC BY 4.0）；月面资料来自 NASA / GSFC / Arizona State University、LROC 与 LOLA；星历来自 NASA / JPL DE440s。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>纯静态 · 离线可开</span>
+      <span>无 CDN · 无第三方脚本 · 无追踪</span>
+      <span>© 2026 Asteria contributors</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
