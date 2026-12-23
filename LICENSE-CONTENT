@@ -1,0 +1,57 @@
+# 内容许可
+
+本仓库中的**内容**——包括验收记录、结构化数据与文档——以 **Creative Commons Attribution 4.0 International（CC BY 4.0）** 许可发布。
+
+许可全文：https://creativecommons.org/licenses/by/4.0/legalcode
+
+## 适用范围
+
+| 内容 | 路径 |
+| --- | --- |
+| V19「光的远岸」验收记录（含内嵌底图） | `report/v19.html` |
+| 结构化数据与 Schema | `data/v19.json`、`data/v19.schema.json` |
+| 文档 | `README.md`、`CONTRIBUTING.md`、`CODE_OF_CONDUCT.md`、`SECURITY.md`、`docs/` |
+| 站点文案与视觉 | `index.html`、`assets/` 中的样式与图像 |
+| 首页截图 | `assets/img/preview-home.png` |
+
+**代码**（HTML 结构、CSS、JavaScript、校验脚本）另以 [MIT](LICENSE) 许可发布。两者重叠时，你可以按更宽松的一方使用；上游素材仍受其原始许可约束。
+
+## 你可以
+
+- 复制、分发、展示、演绎本内容，包括商业用途；
+- 修改、翻译、重新编排，并发布衍生作品。
+
+## 你必须
+
+- **署名**：注明来源为「星海漫游 Asteria · V19 光的远岸」，附上本仓库链接与本许可链接；
+- **标明改动**：如修改了内容，说明改了什么；
+- **不附加限制**：不得用法律条款或技术措施限制他人行使许可授予的权利；
+- **不移除上游署名**：保留下方 Solar System Scope、NASA 等原始署名与许可说明。
+
+建议的署名格式：
+
+```text
+星海漫游 Asteria · V19《光的远岸》验收记录，Asteria contributors，
+CC BY 4.0。来源：<仓库链接>。如已修改，请在此说明。
+```
+
+## 上游素材与原始署名
+
+验收记录中的画面与数据建立在以下来源之上，原始署名必须保留：
+
+- **行星底图**：改编自 [Solar System Scope](https://www.solarsystemscope.com/textures/)（CC BY 4.0），经缩放、重投影、调色与重新照明。
+- **月面资料**：NASA / GSFC / Arizona State University、LROC（Lunar Reconnaissance Orbiter Camera）与 LOLA（Lunar Orbiter Laser Altimeter）。
+- **星历**：NASA / JPL DE440s。
+- **字体**：Liberation Serif 与 Liberation Mono，SIL Open Font License 1.1，全文见 `assets/fonts/OFL.txt`。
+
+上游素材的许可条款独立于本仓库的内容许可。使用相关画面时，请同时遵守上游许可；CC BY 4.0 的完整条款以 Creative Commons 官方文本为准。
+
+## 不属于本许可的内容
+
+- 实时远航页面、对照画廊、影片与 8 张原片：属于外部发行文件，不在本仓库中，其许可由发行方另行说明；
+- 第三方商标、名称与标识；
+- 用户或贡献者另行声明保留权利的部分（如有，会在对应文件中注明）。
+
+## 免责
+
+内容按「现状」提供，不附带任何明示或默示的担保。验收记录描述的是特定测试条件下的观察结果，不构成对其他设备、浏览器或使用场景的性能承诺。

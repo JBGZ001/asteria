@@ -1,0 +1,31 @@
+# 依赖与构建产物（本项目无需安装依赖）
+node_modules/
+dist/
+_site/
+.cache/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# 本地环境与日志
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# 临时文件
+*.tmp
+*.bak
+.serve/
+
+# 发行文件不应进入仓库（实时页面、画廊、影片、原片）
+report/Asteria-V19-*.png
+report/Asteria-V19-*.mp4
+report/Asteria-V19-offline.html
+report/Asteria-V19-gallery.html

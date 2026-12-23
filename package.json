@@ -1,0 +1,16 @@
+{
+  "name": "asteria",
+  "version": "19.0.0",
+  "private": true,
+  "description": "星海漫游 Asteria · V19 光的远岸：验收记录、结构化数据与共创站点",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "validate": "node scripts/validate.mjs",
+    "validate:content": "node scripts/check-content.mjs",
+    "validate:links": "node scripts/check-links.mjs"
+  }
+}
