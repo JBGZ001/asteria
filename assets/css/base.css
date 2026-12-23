@@ -1,6 +1,8 @@
+/* 本地字体：Liberation Serif / Mono 的拉丁子集，转成 WOFF2 后各约 12 KB。
+   中文由系统字体接管，因此不下载任何网络字体；OFL 许可见 assets/fonts/OFL.txt。 */
 @font-face {
   font-family: "Asteria Serif";
-  src: url("../fonts/LiberationSerif-Regular.ttf") format("truetype");
+  src: url("../fonts/asteria-serif.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -8,7 +10,7 @@
 
 @font-face {
   font-family: "Asteria Mono";
-  src: url("../fonts/LiberationMono-Regular.ttf") format("truetype");
+  src: url("../fonts/asteria-mono.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -494,7 +496,7 @@ html.js .reveal.is-in {
     order: 3;
     width: 100%;
     margin-left: 0;
-    gap: 4px 18px;
+    gap: 2px 16px;
     padding-top: 2px;
   }
 
@@ -513,6 +515,26 @@ html.js .reveal.is-in {
 
   .site-foot {
     margin-top: 60px;
+  }
+}
+
+@media (max-width: 460px) {
+  .nav {
+    gap: 2px 12px;
+  }
+
+  .nav a {
+    font-size: 13px;
+  }
+
+  .brand-text {
+    font-size: 14px;
+    letter-spacing: .1em;
+  }
+
+  .release-chip {
+    padding: 5px 10px;
+    font-size: 10px;
   }
 }
 
