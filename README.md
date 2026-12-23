@@ -2,9 +2,11 @@
 
 一次 90 秒的 WebGL 星际远航体验，与一份公开的验收记录。
 
-这个仓库把 V19「光的远岸」验收记录完整收纳进来，并补上结构化数据、离线站点、协作规则与零依赖校验脚本。**记录保持原样，其余部分允许大家一起编辑、创造。**
+![V19 验收记录页面截图：深空底色、章节标题「光的远岸」、五张星球原片与关键指标](assets/img/report-preview.webp)
 
-![项目首页截图](assets/img/preview-home.webp)
+[在线读完整记录](https://jbgz001.github.io/asteria/report/v19.html) · [打开共创台](https://jbgz001.github.io/asteria/workbench.html) · [共创宣言](docs/00-manifesto.md) · [贡献指南](CONTRIBUTING.md)
+
+这个仓库把 V19「光的远岸」验收记录完整收纳进来，并补上结构化数据、离线站点、协作规则与零依赖校验脚本。**记录保持原样，其余部分允许大家一起编辑、创造。**
 
 ## 这是什么
 
@@ -44,6 +46,12 @@
 补丁只触碰 `data/community.json` 与被改过的文档小节，不会改动验收记录正文，也不会改动 `data/v19.json` 的既有数值。勘误一律先登记为 `proposed`，由记录维护者在记录修订中处理。
 
 仓库地址集中在 [`assets/js/config.js`](assets/js/config.js)，本仓库为 `JBGZ001/asteria`；fork 或迁移时只改 `repo.owner` 与 `repo.name`，首页、共创台与 PR 描述里的链接会一起生效。
+
+## 社交预览图
+
+仓库卡片用的预览图是 `assets/img/social-preview.png`（1280 × 640，由报告页真实截图排版而成）。
+
+GitHub 没有提供设置它的 API，需要手动上传一次：**Settings → Social preview → Upload an image**，选择该文件即可。换图后同样走这一步。
 
 ## 快速开始
 

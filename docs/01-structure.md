@@ -32,8 +32,9 @@ asteria/
 │   ├── js/diff.js             unified diff 生成、预览与回放
 │   ├── js/workbench.js        共创台交互
 │   ├── img/favicon.svg        内联绘制的站点图标
-│   ├── img/preview-home.webp  首页截图（验收时生成）
-│   ├── img/preview-workbench.webp  共创台截图（首页懒加载）
+│   ├── img/report-preview.webp    报告页截图（首页首屏主视觉）
+│   ├── img/preview-workbench.webp 共创台截图（首页懒加载）
+│   ├── img/social-preview.png     社交预览图 1280×640（手动上传到仓库设置）
 │   └── fonts/                 本地 WOFF2 子集与 OFL 许可
 ├── scripts/
 │   ├── validate.mjs           总校验入口
