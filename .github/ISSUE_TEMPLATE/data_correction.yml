@@ -1,0 +1,68 @@
+name: 数据勘误
+description: 指出 data/v19.json 或摘要与验收记录原文不一致的地方
+title: "[data] "
+labels: ["data", "needs-verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        数据层只做与原文一致的转录。请先打开 `report/v19.html` 找到对应章节，再填写下面的内容。
+        如果认为**原文本身**有误，请在“依据”中说明，并明确这是记录修订，而不是数据转录修正。
+  - type: dropdown
+    id: chapter
+    attributes:
+      label: 所属章节
+      options:
+        - "01 实时远航 (#performance)"
+        - "02 动态分辨率 (#resolution)"
+        - "03 巡航转场修正 (#passages)"
+        - "04 交互与画质复核 (#tests)"
+        - "05 影片与原片 (#movie)"
+        - "06 复测条件与边界 (#limits)"
+        - "其他（首页、文档、Schema）"
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: 字段或位置
+      description: JSON 字段路径，或报告中的段落 / 表格位置
+      placeholder: chapters[0].metrics[0].rows[0].p95Ms
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: 当前值
+      placeholder: "17.9"
+    validations:
+      required: true
+  - type: input
+    id: suggested
+    attributes:
+      label: 建议值
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 依据
+      description: 原文引用、截图说明或测试文件位置；不要粘贴未公开的隐私信息。
+      placeholder: report/v19.html §01 表格第 1 行，P95 列显示 17.9
+    validations:
+      required: true
+  - type: checkboxes
+    id: kind
+    attributes:
+      label: 改动性质
+      options:
+        - label: 只是数据转录错误，原文数值不变
+        - label: 认为原文数值或结论有误，需要记录修订
+        - label: 不确定，需要维护者判断
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已运行 `node scripts/validate.mjs`，并核对过原文
+          required: true

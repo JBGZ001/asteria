@@ -1,0 +1,55 @@
+name: 站点或脚本问题
+description: 报告首页、报告页、文档或校验脚本的错误
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请先确认问题不是“外部发行文件缺失”——实时远航页、画廊、影片与原片不在本仓库中。
+        安全问题请不要用这个模板，见 SECURITY.md。
+  - type: input
+    id: location
+    attributes:
+      label: 页面或文件
+      description: 例如 index.html、report/v19.html、docs/03-data-dictionary.md、scripts/check-links.mjs
+      placeholder: index.html
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果
+      description: 请分别描述你期望看到什么、实际看到了什么。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 包括浏览器、窗口宽度、是否断网、是否用本地服务打开。
+      placeholder: |
+        1. 运行 node scripts/serve.mjs
+        2. 打开 http://localhost:8080/
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      description: 浏览器与版本、操作系统、Node.js 版本（若涉及脚本）
+      placeholder: Chrome 157 / Windows 11 / Node.js 22
+  - type: textarea
+    id: logs
+    attributes:
+      label: 控制台输出或校验结果
+      description: 可粘贴 `node scripts/validate.mjs` 的输出；请勿包含个人信息。
+      render: text
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已阅读 CONTRIBUTING.md，并确认这不是外部发行文件缺失导致的问题
+          required: true
