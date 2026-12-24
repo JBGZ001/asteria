@@ -34,6 +34,7 @@ asteria/
 │   ├── img/favicon.svg        内联绘制的站点图标
 │   ├── img/report-preview.webp    报告页截图（首页首屏主视觉）
 │   ├── img/preview-workbench.webp 共创台截图（首页懒加载）
+│   ├── img/galaxy.webp            银河系板块截图（README 用）
 │   ├── img/social-preview.png     社交预览图 1280×640（手动上传到仓库设置）
 │   └── fonts/                 本地 WOFF2 子集与 OFL 许可
 ├── scripts/
