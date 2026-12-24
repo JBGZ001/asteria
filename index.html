@@ -165,51 +165,11 @@
     <p class="chapter-note">报告里的实时远航页、对照画廊、影片与源码包属于外部发行文件，未收录在本仓库；相关链接保留原地址并标注为「外部发行文件」。</p>
   </section>
 
-  <!-- 银河系：结构示意 + 交互 -->
-  <section class="wrap section" id="galaxy">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">02 / THE GALAXY</p>
-        <h2>这趟航线在银河系的哪里。</h2>
-      </div>
-      <p>记录里的航线是虚构的，坐标系不是：太阳系位于猎户臂，距银心约 2.6 万光年。下面的图只说明结构关系，不是照片。</p>
-    </div>
-
-    <figure class="galaxy">
-      <div class="galaxy-stage">
-        <canvas id="galaxy-canvas" width="1200" height="620" tabindex="0"
-                aria-label="银河系结构示意图：中心棒与明亮核球，两条主旋臂和两条次旋臂，旋臂内侧有尘埃带，背景是星场；太阳系标记在猎户臂上，距银心约 2.6 万光年。"></canvas>
-        <p class="galaxy-hint">拖动旋转 · 竖向拖动改视角 · 点击画布后用滚轮缩放 · 方向键微调</p>
-      </div>
-      <figcaption>结构示意，不是照片：旋臂、尘埃带与太阳位置按真实结构关系绘制，尺寸与比例经过压缩。</figcaption>
-      <div class="galaxy-tools">
-        <div class="seg" role="group" aria-label="切换视角">
-          <button type="button" data-view="top" aria-pressed="true">俯视</button>
-          <button type="button" data-view="edge" aria-pressed="false">侧视</button>
-        </div>
-        <div class="seg" role="group" aria-label="缩放画布">
-          <button type="button" data-zoom="out" aria-label="缩小">−</button>
-          <button type="button" data-zoom="in" aria-label="放大">+</button>
-          <button type="button" data-zoom="reset">复位</button>
-        </div>
-      </div>
-    </figure>
-
-    <dl class="galaxy-facts">
-      <div><dt>银盘直径</dt><dd>约 10 万光年</dd></div>
-      <div><dt>恒星数量</dt><dd>1000–4000 亿颗</dd></div>
-      <div><dt>太阳距银心</dt><dd>约 2.6 万光年</dd></div>
-      <div><dt>太阳绕行一圈</dt><dd>约 2.3 亿年</dd></div>
-      <div><dt>银心天体</dt><dd>人马座 A* · 约 430 万倍太阳质量</dd></div>
-    </dl>
-    <p class="galaxy-source">以上为公开天文资料的常用近似值，用来说明尺度；不是本次验收的测量结果，也不参与记录层数据。来源：NASA / ESA 公开资料。</p>
-  </section>
-
   <!-- 怎么读 -->
   <section class="wrap section" id="read">
     <div class="section-head">
       <div>
-        <p class="eyebrow">03 / 阅读路径</p>
+        <p class="eyebrow">02 / 阅读路径</p>
         <h2>先看结论，再看条件。</h2>
       </div>
       <p>记录里的每个数字都有对应条件：测试机、浏览器、取样窗口与剔除规则。引用前先确认这三件事。</p>
@@ -247,7 +207,7 @@
   <section class="wrap section" id="co-create">
     <div class="section-head">
       <div>
-        <p class="eyebrow">04 / 一起编辑</p>
+        <p class="eyebrow">03 / 一起编辑</p>
         <h2>记录不动，其余可改。</h2>
       </div>
       <p>分层不是为了设卡，而是让「哪些数字可信」始终有答案：记录层只读，社区层与文档层可改，发行层不随仓库发布。</p>
@@ -306,7 +266,7 @@
   <section class="wrap section" id="structure">
     <div class="section-head">
       <div>
-        <p class="eyebrow">05 / 仓库结构</p>
+        <p class="eyebrow">04 / 仓库结构</p>
         <h2>记录、数据、站点，各自独立。</h2>
       </div>
       <p>删掉站点也能读原文；删掉数据也不影响报告。分层让每一部分都能被单独替换与校验。</p>
@@ -380,7 +340,6 @@
   </div>
 </footer>
 
-<script src="assets/js/galaxy.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

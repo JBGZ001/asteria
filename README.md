@@ -2,7 +2,21 @@
 
 **一次 90 秒的 WebGL 星际远航体验，与一份公开的 V19 验收记录。** 记录里的数据与结论保持原样，记录之外的数据、文档与站点允许大家一起编辑。
 
-![V19 验收记录页面实际渲染截图：深空底色、章节标题「光的远岸」、五张星球原片与关键指标](assets/img/report-preview.webp)
+## 页面预览
+
+下面三张都是当前版本在本机离线渲染后截的图（1280 px 宽），不是示意图。点链接可以看线上页面。
+
+[![首页：主标题、四个关键数字与报告页实拍](assets/img/page-home.webp)](https://jbgz001.github.io/asteria/)
+
+**首页** — 六章速览、关键数字与两个入口，往下是阅读路径、共创规则与仓库结构。[看线上首页 →](https://jbgz001.github.io/asteria/)
+
+[![共创台：左侧章节与文档目录，中间编辑区，右侧实时校验](assets/img/page-workbench.webp)](https://jbgz001.github.io/asteria/workbench.html)
+
+**共创台** — 选一章或一个文档小节，写补充说明、登记勘误或改正文，实时校验后导出补丁与 PR 描述。[看线上共创台 →](https://jbgz001.github.io/asteria/workbench.html)
+
+[![验收记录：页首说明带、「光的远岸」标题与指标](assets/img/page-report.webp)](https://jbgz001.github.io/asteria/report/v19.html)
+
+**验收记录** — 单文件原文，六章实测数据与结论；指向发行文件的链接保留原地址并标注为外部发行文件。[看线上验收记录 →](https://jbgz001.github.io/asteria/report/v19.html)
 
 ## 这是什么
 
@@ -26,14 +40,6 @@
 | 测试环境 | Windows · Chrome 159.0.8154.110 · AMD Radeon 760M · Direct3D 11 · WebGL 2 |
 
 以上数值来自 [V19 验收记录](report/v19.html)，取样方式、剔除规则与复测边界见[第六章](report/v19.html#limits)。
-
-## 银河系
-
-首页有一个可交互的银河系结构示意：中心棒、两条主旋臂与两条次旋臂、核球辉光、尘埃带与背景星场，并标出太阳系在猎户臂的位置。拖动旋转、滚轮或按钮缩放，可切换俯视与侧视；进入视口才播放，离开暂停。
-
-![首页银河系板块的实际渲染截图：深色画布上的棒旋星系，标注太阳系与银心，下方是五项银河系数字](assets/img/galaxy.webp)
-
-[在首页打开银河系板块](https://jbgz001.github.io/asteria/#galaxy) · 图中数值为公开天文资料的近似值；这是结构示意图，不是照片，也不参与记录层数据。
 
 ## 怎么参与共创
 
